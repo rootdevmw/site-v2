@@ -17,7 +17,7 @@ const presentation = {
 const load = sourceLoader(presentation);
 const { sail2027 } = load("config/sail-2027.ts");
 
-test("SAIL registration and payment details match the supplied flyer without inventing a venue", () => {
+test("SAIL registration, venue, theme and payment details match the updated flyer", () => {
   assert.equal(sail2027.startDate, "2027-03-26");
   assert.equal(sail2027.endDate, "2027-03-28");
   assert.equal(sail2027.deadlineDate, "2026-12-31");
@@ -38,8 +38,8 @@ test("SAIL registration and payment details match the supplied flyer without inv
   assert.deepEqual(
     sail2027.mobileMoney.map(({ name, number }) => [name, number]),
     [
-      ["Mpamba", "440282"],
-      ["Airtel Money", "427549"],
+      ["Mpamba", "427549"],
+      ["Airtel Money", "440282"],
     ],
   );
   assert.equal(sail2027.mobileMoneyName, "Ausbert Khembo");
@@ -48,7 +48,10 @@ test("SAIL registration and payment details match the supplied flyer without inv
     sail2027.enquiries.map(({ href }) => href),
     ["tel:+265999632002", "tel:+265888207552", "tel:+265884285834"],
   );
-  assert.equal(sail2027.venue, undefined);
+  assert.equal(sail2027.venue, "COMESA Hall");
+  assert.equal(sail2027.town, "Blantyre");
+  assert.equal(sail2027.theme, "Speak to the Mountain");
+  assert.equal(sail2027.themeReference, "Mark 11:22–25");
   const flyer = readFileSync(
     new URL("../public/sail-2027/registration-flyer.pdf", import.meta.url),
   );
@@ -72,6 +75,10 @@ test("SAIL page has one H1, working section destinations and accessible registra
   for (const [, id] of html.matchAll(/href="#([^"]+)"/g))
     assert.ok(ids.includes(id));
   for (const content of [
+    "COMESA Hall",
+    "Blantyre",
+    "Speak to the Mountain",
+    "Mark 11:22–25",
     "26–28 March 2027",
     "31 December 2026",
     "60,000",
@@ -104,7 +111,7 @@ test("SAIL page has one H1, working section destinations and accessible registra
   );
 });
 
-test("SAIL is discoverable in the Events menu and sitemap and has dedicated social metadata", () => {
+test("SAIL is discoverable in the Events menu and sitemap and has dedicated social metadata", async () => {
   const navigation = load("config/public-navigation.ts").publicNavigation;
   assert.ok(
     navigation
@@ -112,13 +119,17 @@ test("SAIL is discoverable in the Events menu and sitemap and has dedicated soci
       .children.some(({ href }) => href === "/sail-2027"),
   );
   assert.ok(
-    load("app/sitemap.ts")
-      .default()
-      .some(({ url }) => url === "https://churchofchrist.mw/sail-2027"),
+    (
+      await sourceLoader({
+        "@/lib/public-api/sitemap": { loadPublicSitemap: async () => [] },
+      })("app/sitemap.ts").default()
+    ).some(({ url }) => url === "https://churchofchrist.mw/sail-2027"),
   );
   const { metadata } = load("app/(public)/sail-2027/page.tsx");
   assert.equal(metadata.alternates.canonical, "/sail-2027");
-  assert.equal(metadata.openGraph.images[0].url, sail2027.logo);
+  assert.equal(metadata.openGraph.images[0].url, "/social/sail-2027");
+  assert.equal(metadata.openGraph.images[0].height, 630);
+  assert.match(metadata.description, /COMESA Hall/);
   assert.match(metadata.title.absolute, /SAIL 2027/);
 });
 

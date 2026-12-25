@@ -7,6 +7,8 @@ import { PublicHeader } from "@/components/public/PublicHeader";
 import { PublicWatchLink } from "@/components/public/PublicWatchLink";
 import { PublicJourneyEvents } from "@/components/public/PublicJourneyEvents";
 import { church } from "@/config/church";
+import { StructuredData } from "@/components/public/seo/StructuredData";
+import { websiteStructuredData, socialImage } from "@/lib/seo";
 import "@/styles/public.css";
 
 const bodyFont = localFont({
@@ -24,16 +26,27 @@ const headingFont = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(church.siteUrl),
+  applicationName: church.name,
+  verification: {
+    ...(process.env.SEO_GOOGLE_VERIFICATION
+      ? { google: process.env.SEO_GOOGLE_VERIFICATION }
+      : {}),
+    ...(process.env.SEO_BING_VERIFICATION
+      ? { other: { "msvalidate.01": process.env.SEO_BING_VERIFICATION } }
+      : {}),
+  },
   openGraph: {
     siteName: church.name,
     type: "website",
     locale: "en_MW",
     title: church.name,
     description: "A church family in Blantyre, Malawi. All are welcome.",
+    images: [{ url: socialImage, width: 1200, height: 630, alt: church.name }],
   },
   twitter: {
     card: "summary_large_image",
     title: church.name,
+    images: [socialImage],
   },
   title: {
     default: "Church of Christ at Red Cross | Blantyre, Malawi",
@@ -59,6 +72,7 @@ export default function PublicLayout({
         Skip to content
       </a>
       <PublicJourneyEvents />
+      <StructuredData data={websiteStructuredData()} />
       <PublicHeader
         watchLink={
           <Suspense fallback={<PublicWatchLinkPlaceholder />}>

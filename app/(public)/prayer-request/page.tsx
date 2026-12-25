@@ -1,16 +1,19 @@
+import { withPublicMetadata } from "@/lib/seo";
+import { PageStructuredData } from "@/components/public/seo/StructuredData";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PrayerForm } from "@/components/public/PrayerForm";
 import { church } from "@/config/church";
-export const metadata: Metadata = {
+export const metadata: Metadata = withPublicMetadata({
   alternates: { canonical: "/prayer-request" },
   title: "Request prayer",
   description:
     "Share a prayer request with Church of Christ at Red Cross, or take a moment for personal prayer.",
-};
+});
 export default function PrayerRequestPage() {
   return (
     <>
+      <PageStructuredData path="/prayer-request" />
       <header className="public-container public-section-tight">
         <p className="public-eyebrow">Prayer and care</p>
         <h1 className="public-display mt-5 max-w-4xl text-[clamp(2.75rem,5vw,4.75rem)] leading-[1.1]">

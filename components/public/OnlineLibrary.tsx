@@ -1,3 +1,6 @@
+import { withPublicMetadata } from "@/lib/seo";
+import { PageStructuredData } from "@/components/public/seo/StructuredData";
+import { absoluteUrl, isoDate } from "@/lib/seo";
 import Link from "next/link";
 import { Suspense } from "react";
 import { redirect, notFound, permanentRedirect } from "next/navigation";
@@ -460,7 +463,7 @@ export async function onlineMetadata(
       title: "Resource unavailable",
       robots: { index: false, follow: true },
     };
-  return {
+  return withPublicMetadata({
     title: result.data.title,
     alternates: {
       canonical: detailHref({
@@ -473,7 +476,7 @@ export async function onlineMetadata(
         ? `Watch ${result.data.title} with Church of Christ at Red Cross.`
         : `Read ${result.data.title}, a publication from Church of Christ at Red Cross.`,
     openGraph: { title: result.data.title, type: "website" },
-  };
+  });
 }
 export async function OnlineDetails({
   kind,
@@ -521,6 +524,22 @@ export async function OnlineDetails({
   const href = detailHref({ kind, id: "slug" in item ? item.slug : item.id });
   return (
     <>
+      <PageStructuredData
+        path={href}
+        title={item.title}
+        parent={kind === "streams" ? "/broadcasts" : "/publications"}
+        entity={
+          kind === "publications" && "publishedAt" in item
+            ? {
+                "@type": "DigitalDocument",
+                name: item.title,
+                url: absoluteUrl(href),
+                datePublished: isoDate(item.publishedAt),
+                publisher: { "@id": absoluteUrl("/#organization") },
+              }
+            : undefined
+        }
+      />
       <header className="public-container public-section-tight">
         <Link href={from} className="public-text-link">
           <FiArrowLeft aria-hidden="true" />

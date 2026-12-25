@@ -1,3 +1,5 @@
+import { withPublicMetadata } from "@/lib/seo";
+import { PageStructuredData } from "@/components/public/seo/StructuredData";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -15,12 +17,12 @@ import welcomePhoto from "@/public/images/welcome.webp";
 import { ServiceTimes } from "@/components/public/ServiceTimes";
 import { church, homecellGathering } from "@/config/church";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPublicMetadata({
   alternates: { canonical: "/contact" },
   title: "Contact the church",
   description:
     "Contact Church of Christ at Red Cross in Blantyre by phone, WhatsApp or email. Find directions, Sunday service times, prayer and church portal invitation help.",
-};
+});
 
 const ways = [
   {
@@ -49,6 +51,7 @@ const ways = [
 export default function ContactPage() {
   return (
     <>
+      <PageStructuredData path="/contact" />
       <section className="public-container grid items-center gap-8 public-section-tight lg:grid-cols-[1fr_1fr] lg:gap-10">
         <div className="min-w-0">
           <p className="public-eyebrow">Contact · {church.name}</p>
@@ -250,13 +253,15 @@ export default function ContactPage() {
       <section className="public-dark bg-[var(--brand-ink)] text-white">
         <div className="public-container flex flex-col items-start justify-between gap-8 public-section-tight lg:flex-row lg:items-center lg:gap-8">
           <div className="min-w-0 max-w-xl">
-            <p className="public-eyebrow text-[var(--brand-gold)]!">Keep in touch</p>
+            <p className="public-eyebrow text-[var(--brand-gold)]!">
+              Keep in touch
+            </p>
             <h2 className="public-display mt-4 text-3xl leading-tight sm:text-4xl">
               Stay connected through the week.
             </h2>
             <p className="mt-4 text-sm leading-7 text-stone-300">
-              Follow the church on Facebook, YouTube and TikTok, or find our latest
-              messages here on the website.
+              Follow the church on Facebook, YouTube and TikTok, or find our
+              latest messages here on the website.
             </p>
           </div>
           <div className="flex min-w-0 flex-wrap gap-x-6 gap-y-3">
@@ -278,7 +283,10 @@ export default function ContactPage() {
             >
               TikTok <FiArrowUpRight aria-hidden="true" />
             </a>
-            <Link href="/content" className="public-text-link text-[var(--brand-gold)]">
+            <Link
+              href="/content"
+              className="public-text-link text-[var(--brand-gold)]"
+            >
               Latest messages <FiArrowRight aria-hidden="true" />
             </Link>
           </div>

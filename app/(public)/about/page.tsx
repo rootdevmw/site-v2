@@ -1,3 +1,5 @@
+import { withPublicMetadata } from "@/lib/seo";
+import { PageStructuredData } from "@/components/public/seo/StructuredData";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -22,12 +24,12 @@ import {
   WorshipPractices,
 } from "@/components/public/ChurchStory";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPublicMetadata({
   alternates: { canonical: "/about" },
   title: "Our faith, purpose and story",
   description:
     "Discover the beliefs, mission, worship and history of Church of Christ at Red Cross, from a 1962 home gathering in Zingwangwa to the congregation in Blantyre today.",
-};
+});
 
 const pillars = [
   {
@@ -50,6 +52,7 @@ const pillars = [
 export default function AboutPage() {
   return (
     <>
+      <PageStructuredData path="/about" />
       <section className="public-container grid items-center gap-8 public-section-tight lg:grid-cols-[1fr_1.05fr] lg:gap-10">
         <div className="min-w-0">
           <p className="public-eyebrow">About our church · Blantyre, Malawi</p>

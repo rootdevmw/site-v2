@@ -161,7 +161,13 @@ test("actual live state requires the flag and a valid current broadcast window",
     "Past broadcast",
   );
   assert.equal(
-    library.broadcastLabel(stream({ startsAt: "2099-01-01T00:00:00Z", endsAt: "2099-01-01T02:00:00Z" }), now),
+    library.broadcastLabel(
+      stream({
+        startsAt: "2099-01-01T00:00:00Z",
+        endsAt: "2099-01-01T02:00:00Z",
+      }),
+      now,
+    ),
     "Scheduled",
   );
 });
@@ -289,10 +295,18 @@ test("navigation renders grey offline/unavailable status and shares the status l
   ]) {
     const { LiveStatusLink } = sourceLoader({
       "next/link": link,
-      "@/lib/hooks/use-live-broadcast": { useLiveBroadcast: () => ({ state: status, broadcast: null, checkedAt: now }) },
+      "@/lib/hooks/use-live-broadcast": {
+        useLiveBroadcast: () => ({
+          state: status,
+          broadcast: null,
+          checkedAt: now,
+        }),
+      },
     })("components/public/LiveStatusLink.tsx");
     const html = renderToStaticMarkup(
-      React.createElement(LiveStatusLink, { initialSnapshot: { state: status, broadcast: null, checkedAt: now } }),
+      React.createElement(LiveStatusLink, {
+        initialSnapshot: { state: status, broadcast: null, checkedAt: now },
+      }),
     );
     assert.match(html, expected);
     assert.match(html, status === "live" ? /is-live/ : /is-offline/);
@@ -337,7 +351,10 @@ test("library search and return links retain filters while blocking external and
     "/broadcasts?page=3&q=Sunday&period=past",
   );
   assert.equal(
-    library.libraryReturnHref("/broadcasts", "/broadcasts?page=3&q=Sunday&period=past"),
+    library.libraryReturnHref(
+      "/broadcasts",
+      "/broadcasts?page=3&q=Sunday&period=past",
+    ),
     "/broadcasts?page=3&q=Sunday&period=past",
   );
   for (const href of [
@@ -556,8 +573,10 @@ test("journey events redact dynamic records, personal values and query strings a
   ])
     assert.equal(safeJourney(value), null);
 });
-test("production sitemap and crawler metadata use the confirmed domain and exclude account and portal pages", () => {
-  const entries = load("app/sitemap.ts").default();
+test("production sitemap and crawler metadata use the confirmed domain and exclude account and portal pages", async () => {
+  const entries = await sourceLoader({
+    "@/lib/public-api/sitemap": { loadPublicSitemap: async () => [] },
+  })("app/sitemap.ts").default();
   assert.equal(entries.length, 14);
   assert.ok(
     entries.every((item) => item.url.startsWith("https://churchofchrist.mw/")),

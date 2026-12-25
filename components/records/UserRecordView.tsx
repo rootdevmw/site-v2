@@ -7,7 +7,7 @@ import { RecordAvatar } from "./RecordAvatar";
 import { RecordField, RecordFields, RecordHeader, RecordPage, RecordSection, RecordStatus } from "./RecordLayout";
 import { RecordHistoryLink } from "./RecordHistoryLink";
 
-export function UserRecordView({ user, currentAccount = false, rolesPanel, memberPanel, passwordAction }: { user: User; currentAccount?: boolean; rolesPanel: ReactNode; memberPanel: ReactNode; passwordAction: ReactNode }) {
+export function UserRecordView({ user, currentAccount = false, rolesPanel, memberPanel, passwordAction, rootPasswordAction }: { user: User; currentAccount?: boolean; rolesPanel: ReactNode; memberPanel: ReactNode; passwordAction: ReactNode; rootPasswordAction?: ReactNode }) {
   const roles = getAccountRoles(user.roles);
   const context = getRoleContext(roles);
   const name = [user.member?.firstName, user.member?.lastName].filter(Boolean).join(" ");
@@ -31,7 +31,7 @@ export function UserRecordView({ user, currentAccount = false, rolesPanel, membe
       </div>
       <aside className="record-stack record-aside" aria-label="Account information and recovery">
         <RecordSection title="Account information"><RecordFields><RecordField label="Email address"><a href={"mailto:" + encodeURIComponent(user.email)}>{user.email}</a></RecordField><RecordField label="Created">{formatChurchDate(user.createdAt, { day: "numeric", month: "long", year: "numeric" })}</RecordField><RecordField label="Linked profile">{user.member ? <Link href={"/dashboard/members/" + encodeURIComponent(user.member.id)}>{name || "Open directory profile"}</Link> : "Not linked"}</RecordField></RecordFields></RecordSection>
-        <RecordSection title="Password assistance"><p className="record-empty mb-4">Request a password reset email for the account holder. They choose their own password using the link.</p>{passwordAction}</RecordSection>
+        <RecordSection title="Password assistance"><p className="record-empty mb-4">Request a reset link so the account holder can choose a new password by email.</p>{passwordAction}{rootPasswordAction && <div className="mt-5 border-t border-[#e7e0d5] pt-5"><p className="record-empty mb-4">A ROOT administrator can set a new password directly. This signs the account out on all devices.</p>{rootPasswordAction}</div>}</RecordSection>
         <RecordSection title="Record details"><RecordFields><RecordField label="User ID">{user.id}</RecordField></RecordFields><RecordHistoryLink entity="User" id={user.id} /></RecordSection>
       </aside>
     </div>

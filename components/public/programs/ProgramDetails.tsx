@@ -1,3 +1,5 @@
+import { withPublicMetadata } from "@/lib/seo";
+import { PageStructuredData } from "@/components/public/seo/StructuredData";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
@@ -30,12 +32,12 @@ export async function programMetadata(address: string): Promise<Metadata> {
     };
   const title = `${programLabel(result.program)} — ${programDateLabel(result.program)}`;
   const description = `Read the planned activities for ${programLabel(result.program)} on ${programDateLabel(result.program)} at Church of Christ at Red Cross.`;
-  return {
+  return withPublicMetadata({
     title,
     alternates: { canonical: programHref(result.program.slug) },
     description,
     openGraph: { title, description, type: "website" },
-  };
+  });
 }
 export async function ProgramDetails({
   address,
@@ -85,6 +87,11 @@ export async function ProgramDetails({
   const state = getProgramDayState(program.date, new Date(result.checkedAt));
   return (
     <>
+      <PageStructuredData
+        path={programHref(result.program.slug)}
+        title={`${programLabel(result.program)} — ${programDateLabel(result.program)}`}
+        parent="/programs"
+      />
       <section className="public-container public-section-tight">
         <Link href={from} className="public-text-link">
           <FiArrowLeft aria-hidden="true" />

@@ -1,3 +1,6 @@
+import { withPublicMetadata } from "@/lib/seo";
+import { PageStructuredData } from "@/components/public/seo/StructuredData";
+import { articleStructuredData } from "@/lib/seo-entities";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
@@ -40,12 +43,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description =
       messageExcerpt(prepareMessageBody(message.body).text, 155) ||
       "A message from Church of Christ at Red Cross in Blantyre, Malawi.";
-  return {
+  return withPublicMetadata({
     title: message.title,
     alternates: { canonical: messageHref(message.slug) },
     description,
     openGraph: { title: message.title, description, type: "article" },
-  };
+  });
 }
 
 export default async function ContentDetailsPage({
@@ -94,6 +97,12 @@ export default async function ContentDetailsPage({
     tags = messageTags(message);
   return (
     <>
+      <PageStructuredData
+        path={messageHref(message.slug)}
+        title={message.title}
+        parent="/content"
+        entity={articleStructuredData(message)}
+      />
       <header className="public-container public-section-tight">
         <Link href={from} className="public-text-link">
           <FiArrowLeft aria-hidden="true" /> Back to messages

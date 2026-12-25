@@ -1,3 +1,6 @@
+import { withPublicMetadata } from "@/lib/seo";
+import { PageStructuredData } from "@/components/public/seo/StructuredData";
+import { absoluteUrl } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
@@ -37,12 +40,12 @@ export async function eventMetadata(address: string): Promise<Metadata> {
       `Find the date, time and venue for ${event.title} at Church of Christ at Red Cross.`,
     155,
   );
-  return {
+  return withPublicMetadata({
     title: event.title,
     alternates: { canonical: eventHref(event.slug) },
     description,
     openGraph: { title: event.title, description, type: "website" },
-  };
+  });
 }
 export async function EventDetails({
   address,
@@ -100,6 +103,29 @@ export async function EventDetails({
   } as const;
   return (
     <>
+      <PageStructuredData
+        path={eventHref(event.slug)}
+        title={event.title}
+        parent="/events"
+        entity={{
+          "@type": "Event",
+          name: event.title,
+          url: absoluteUrl(eventHref(event.slug)),
+          description: messageExcerpt(description.text, 250),
+          startDate: event.startTime,
+          endDate: event.endTime,
+          organizer: { "@id": absoluteUrl("/#organization") },
+          ...(event.location
+            ? {
+                location: {
+                  "@type": "Place",
+                  name: event.location,
+                  address: event.location,
+                },
+              }
+            : {}),
+        }}
+      />
       <section className="public-container public-section-tight">
         <Link href={from} className="public-text-link">
           <FiArrowLeft aria-hidden="true" />

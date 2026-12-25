@@ -1,3 +1,5 @@
+import { withPublicMetadata } from "@/lib/seo";
+import { PageStructuredData } from "@/components/public/seo/StructuredData";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
@@ -48,12 +50,12 @@ export async function publicGroupMetadata(
       : `Explore ${group.name} homecell at Church of Christ at Red Cross. Find programs, learn about the group and ask the church team about joining.`,
     155,
   );
-  return {
+  return withPublicMetadata({
     title: group.name,
     alternates: { canonical: groupHref(kind, group.slug) },
     description,
     openGraph: { title: group.name, description, type: "website" },
-  };
+  });
 }
 export async function GroupDetails({
   kind,
@@ -114,6 +116,11 @@ export async function GroupDetails({
   const people = groupPeople(group);
   return (
     <>
+      <PageStructuredData
+        path={groupHref(kind, group.slug)}
+        title={group.name}
+        parent={kind === "ministry" ? "/ministries" : "/homecells"}
+      />
       <header className="public-container public-section-tight">
         <Link href={from} className="public-text-link">
           <FiArrowLeft aria-hidden="true" />

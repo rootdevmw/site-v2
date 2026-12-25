@@ -98,14 +98,15 @@ export function Sail2027Page() {
               SAIL <span>2027.</span>
             </h1>
             <p className={styles.heroStatement}>
-              Faith brings us together.
+              {sail.theme}.
               <br />
-              Let’s gather in Malawi.
+              {sail.themeReference}
             </p>
             <p className={styles.introduction}>
               Join the Church of Christ family for the Southern Africa
-              International Lectureship, <strong>{sail.dates}</strong>. Register
-              as an individual or bring your group.
+              International Lectureship at {sail.venue}, {sail.town},{" "}
+              {sail.country}, <strong>{sail.dates}</strong>. Register as an
+              individual or bring your group.
             </p>
             <div className={styles.heroActions}>
               <RegisterLink
@@ -129,7 +130,9 @@ export function Sail2027Page() {
               <FiCalendar aria-hidden="true" />
               <span>
                 {sail.dates}
-                <small>Malawi · Church of Christ</small>
+                <small>
+                  {sail.venue} · {sail.town}, {sail.country}
+                </small>
               </span>
             </div>
             <div className={styles.logoCard}>
@@ -172,10 +175,13 @@ export function Sail2027Page() {
           <div>
             <dt>
               <FiMapPin aria-hidden="true" />
-              Host country
+              Venue
             </dt>
             <dd>
-              Malawi<small>{sail.host}</small>
+              {sail.venue}
+              <small>
+                {sail.town}, {sail.country}
+              </small>
             </dd>
           </div>
           <div>
@@ -422,9 +428,7 @@ export function Sail2027Page() {
               Download the flyer
               <FiDownload aria-hidden="true" />
             </a>
-            <span className={styles.fileNote}>
-              Original registration flyer · PDF
-            </span>
+            <span className={styles.fileNote}>Registration flyer · PDF</span>
           </aside>
         </div>
       </section>

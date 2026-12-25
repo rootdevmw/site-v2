@@ -1,3 +1,5 @@
+import { withPublicMetadata } from "@/lib/seo";
+import { PageStructuredData } from "@/components/public/seo/StructuredData";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -14,16 +16,17 @@ import { church, homecellGathering } from "@/config/church";
 import { getChurchDateInputValue } from "@/lib/utils/church-date";
 import { WorshipPractices } from "@/components/public/ChurchStory";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPublicMetadata({
   alternates: { canonical: "/plan-visit" },
   title: "Plan your visit",
   description:
     "Join Church of Christ at Red Cross on Mahatma Road in Blantyre. Find Sunday service times, directions, and information for your first visit.",
-};
+});
 
 export default function PlanVisitPage() {
   return (
     <>
+      <PageStructuredData path="/plan-visit" />
       <section className="public-container grid items-center gap-8 public-section-tight lg:grid-cols-[1fr_1.05fr] lg:gap-10">
         <div>
           <p className="public-eyebrow">Your first Sunday</p>

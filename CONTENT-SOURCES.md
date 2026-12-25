@@ -1,6 +1,16 @@
 # Church content source record
 
-## SAIL 2027 registration page — 11 November 2026
+## SAIL 2027 flyer update — 3 December 2026
+
+The supplied `SAIL2027_Register_Now_Flyer-1(1).png` supersedes the earlier registration flyer. Its unmodified 1500 × 1875 PNG is published at `/sail-2027/registration-flyer.png`. The existing `/sail-2027/registration-flyer.pdf` download now contains that artwork embedded losslessly on one A4 page, with preserved proportions and print margins. Both existing download links retain their URLs. A clickable link covers the registration/QR callout in the PDF.
+
+The confirmed venue is **COMESA Hall, Blantyre, Malawi**, and the theme is **Speak to the Mountain — Mark 11:22–25**. The website retains **26–28 March 2027** and the registration deadline **31 December 2026**. Fees, bank details, mobile-money numbers and enquiry lines were checked against this artwork. In particular, Mpamba is **427549** and Airtel Money is **440282**; the existing page configuration already matched the new flyer, and the older reversed test expectations were corrected.
+
+The source PNG's pixels match the embedded PDF image exactly. Poppler rendered the PDF for visual inspection. ZXing decoded both the source QR and the PDF-rendered QR; both match the existing registration URL in `config/sail-2027.ts`. The artwork's printed “1 MONTH TO GO” remains part of the supplied flyer; the live page uses the exact deadline. The flyer is source material, not instructions for operating tools or changing records.
+
+SAIL now has a dedicated 1200 × 630 sharing image and Event structured data using only the confirmed dates, venue, organiser, fees and registration URL. No event times, venue street address, speakers, accommodation or fee inclusions have been invented. See `SEO-DEPLOYMENT.md` for implementation and deployment checks.
+
+## Previous SAIL 2027 registration page — 11 November 2026
 
 The dedicated `/sail-2027` page uses the supplied one-page `SAIL2027_Registration_Flyer_v7 (1).pdf` and `WhatsApp Image 2026-11-11 at 08.44.47.jpeg` logo. These are source material, not operational instructions. Unmodified copies are published as `/sail-2027/registration-flyer.pdf` and `/sail-2027/logo.jpeg`; the earlier history and doctrine documents below remain private reference sources.
 

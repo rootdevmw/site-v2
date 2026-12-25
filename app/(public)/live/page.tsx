@@ -1,3 +1,5 @@
+import { withPublicMetadata } from "@/lib/seo";
+import { PageStructuredData } from "@/components/public/seo/StructuredData";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -6,12 +8,12 @@ import { CurrentBroadcast } from "@/components/public/OnlineLibrary";
 import { ServiceTimes } from "@/components/public/ServiceTimes";
 import { libraryHref, readLibraryFilters } from "@/lib/utils/public-library";
 import type { GroupSearchParams } from "@/lib/utils/public-groups";
-export const metadata: Metadata = {
+export const metadata: Metadata = withPublicMetadata({
   alternates: { canonical: "/live" },
   title: "Watch online",
   description:
     "Join the current live broadcast from Church of Christ at Red Cross, Blantyre.",
-};
+});
 export default async function Page({
   searchParams,
 }: {
@@ -22,6 +24,7 @@ export default async function Page({
     redirect(libraryHref("/broadcasts", readLibraryFilters(params)));
   return (
     <>
+      <PageStructuredData path="/live" />
       <header className="public-container public-section-tight grid items-start gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:gap-10">
         <div className="min-w-0">
           <p className="public-eyebrow">Online worship · Live broadcast</p>

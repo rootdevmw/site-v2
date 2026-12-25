@@ -1,8 +1,12 @@
-// Transcribed from the supplied SAIL 2027 registration flyer (v7).
-// The flyer names Malawi but does not specify a venue or programme.
+// Confirmed against the supplied Register Now flyer, December 2026.
 export const sail2027 = {
   name: "Southern Africa International Lectureship",
   host: "Church of Christ · Malawi",
+  venue: "COMESA Hall",
+  town: "Blantyre",
+  country: "Malawi",
+  theme: "Speak to the Mountain",
+  themeReference: "Mark 11:22–25",
   dates: "26–28 March 2027",
   startDate: "2027-03-26",
   endDate: "2027-03-28",
@@ -12,6 +16,7 @@ export const sail2027 = {
     "https://script.google.com/macros/s/AKfycbzunhpPLTb0eeS9SEbKinFOhgF8V_oE_48ueH0qzq-yo2glc_h2eyKAltvOZDGIyp_u/exec",
   logo: "/sail-2027/SAIL-2027-FULL-LOGO.png",
   flyer: "/sail-2027/registration-flyer.pdf",
+  flyerImage: "/sail-2027/registration-flyer.png",
   fees: [
     {
       label: "Local delegates",

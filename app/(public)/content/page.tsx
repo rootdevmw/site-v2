@@ -1,3 +1,5 @@
+import { withPublicMetadata } from "@/lib/seo";
+import { PageStructuredData } from "@/components/public/seo/StructuredData";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -12,12 +14,12 @@ import {
   type MessageSearchParams,
 } from "@/lib/utils/public-messages";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withPublicMetadata({
   alternates: { canonical: "/content" },
   title: "Messages and teaching",
   description:
     "Explore published messages, Bible teaching and reflections from Church of Christ at Red Cross in Blantyre. Search by words, message type and topic.",
-};
+});
 
 export default async function ContentPage({
   searchParams,
@@ -27,6 +29,7 @@ export default async function ContentPage({
   const filters = readMessageFilters(await searchParams);
   return (
     <>
+      <PageStructuredData path="/content" />
       <section className="public-container public-section-tight">
         <div className="flex flex-col items-start justify-between gap-7 lg:flex-row lg:items-end lg:gap-8">
           <div className="min-w-0 max-w-3xl">

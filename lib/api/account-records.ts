@@ -37,6 +37,30 @@ export async function requestAccountPasswordReset(email: string) {
   return response.data;
 }
 
+export async function resetRootAccountPassword(userId: string, password: string) {
+  const response = await api.post(`/auth/users/${encodeURIComponent(userId)}/reset-password`, { password }, { timeout: 30000, silent: true });
+  return response.data;
+}
+
+export type EmailDeliveryTestResult = {
+  accepted: boolean;
+  provider: "smtp" | "gmail-api" | "unconfigured";
+  code?: string;
+};
+
+export async function sendEmailDeliveryTest() {
+  const response = await api.post<{ success: boolean; data: EmailDeliveryTestResult }>("/auth/email-delivery-test", undefined, { timeout: 150000, silent: true });
+  const result = response.data?.data;
+  if (
+    response.data?.success !== true ||
+    !result ||
+    typeof result?.accepted !== "boolean" ||
+    !["smtp", "gmail-api", "unconfigured"].includes(result.provider)
+  )
+    throw new Error("The email test returned an invalid result.");
+  return result;
+}
+
 export async function getSessionIdentity() {
   const response = await api.get<{ data: { id: string; email: string; roles: string[] } }>("/auth/me", { timeout: 15000, silent: true });
   const user = response.data.data;

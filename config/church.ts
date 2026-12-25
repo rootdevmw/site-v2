@@ -1,5 +1,7 @@
 export const church = {
-  siteUrl: "https://churchofchrist.mw",
+  siteUrl: (
+    process.env.NEXT_PUBLIC_SITE_URL || "https://churchofchrist.mw"
+  ).replace(/\/+$/, ""),
   name: "Church of Christ at Red Cross",
   address: "Mahatma Road, Blantyre, Malawi",
   timeZone: "Africa/Blantyre",

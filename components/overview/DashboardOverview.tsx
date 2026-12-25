@@ -10,12 +10,14 @@ import { dashboardIdentity, getDashboardActions, getDashboardIntroduction, getDa
 import { RecordStatus } from "@/components/records/RecordLayout";
 import { OverviewPanel } from "./OverviewPanel";
 import { CareSummary, PlanningSummary, PublishingSummary } from "./OverviewSummaries";
+import { EmailDeliveryTestAction } from "./EmailDeliveryTestAction";
 
 export function DashboardOverview() {
   const user = useAuthStore((state) => state.user);
   const roles = user?.roles ?? [];
   const canCare = hasRequiredRole(roles, ["DEACON"]);
   const canPublish = hasRequiredRole(roles, ["MEDIA"]);
+  const canTestEmail = hasRequiredRole(roles, ["ROOT"]);
   const care = useDashboardSection("care", user);
   const planning = useDashboardSection("planning", user);
   const publishing = useDashboardSection("publishing", user);
@@ -23,7 +25,7 @@ export function DashboardOverview() {
   const refreshing = [care, planning, publishing].some((query) => query.isFetching);
 
   return <article className="record-page overview-page" aria-labelledby="overview-title">
-    <header className="overview-welcome"><div><p className="record-eyebrow">{church.name}</p><h1 id="overview-title" className="record-title">A place to serve.</h1><p className="record-description">{getDashboardIntroduction(roles)}</p><div className="overview-identity"><RecordStatus tone="info">{dashboardIdentity(roles)}</RecordStatus>{user && <p>{user.email}</p>}</div></div><div className="overview-welcome-actions"><Link href="/" className="record-button record-button-secondary">Visit the public website<FiArrowUpRight aria-hidden="true" /></Link>{(canCare || canPublish) && <button type="button" className="record-button record-button-secondary" disabled={refreshing} onClick={() => { if (canCare) { void care.refetch(); void planning.refetch(); } if (canPublish) void publishing.refetch(); }}><FiRefreshCw aria-hidden="true" />{refreshing ? "Refreshing…" : "Refresh overview"}</button>}</div></header>
+    <header className="overview-welcome"><div><p className="record-eyebrow">{church.name}</p><h1 id="overview-title" className="record-title">A place to serve.</h1><p className="record-description">{getDashboardIntroduction(roles)}</p><div className="overview-identity"><RecordStatus tone="info">{dashboardIdentity(roles)}</RecordStatus>{user && <p>{user.email}</p>}</div></div><div className="overview-welcome-actions"><Link href="/" className="record-button record-button-secondary">Visit the public website<FiArrowUpRight aria-hidden="true" /></Link>{canTestEmail && user && <EmailDeliveryTestAction email={user.email} />}{(canCare || canPublish) && <button type="button" className="record-button record-button-secondary" disabled={refreshing} onClick={() => { if (canCare) { void care.refetch(); void planning.refetch(); } if (canPublish) void publishing.refetch(); }}><FiRefreshCw aria-hidden="true" />{refreshing ? "Refreshing…" : "Refresh overview"}</button>}</div></header>
     <section className="overview-next" aria-labelledby="overview-next-title"><div className="overview-section-heading"><h2 id="overview-next-title">Where would you like to start?</h2><p>Quick paths to the work and connections available to your account.</p></div><ul className="overview-actions">{getDashboardActions(roles).map((action) => <li key={action.href}><Link href={action.href}><span className="overview-action-title">{action.label}<FiArrowUpRight aria-hidden="true" /></span><span>{action.description}</span></Link></li>)}</ul></section>
     <div className={"overview-content" + (canCare ? " overview-content-with-care" : "")}>
       {canCare && <div className="overview-main">
