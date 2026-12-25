@@ -119,6 +119,59 @@ export default function PrivacyPolicyPage() {
           </p>
         </section>
 
+        <section aria-labelledby="privacy-google-data">
+          <h2 id="privacy-google-data" className="public-display text-2xl sm:text-3xl">
+            Google data and Gmail delivery
+          </h2>
+          <p className="mt-3 text-[var(--public-muted)]">
+            If the church configures email delivery through Google&apos;s Gmail
+            API, the portal uses the <code>gmail.send</code> permission for the
+            church&apos;s authorised Gmail account. This permission lets the
+            portal send messages from that account. The portal does not use
+            Google APIs to retrieve or collect Gmail messages, contacts,
+            calendar entries or Google profile data. The sending account is
+            configured by the church; it is not discovered by reading the
+            mailbox.
+          </p>
+          <p className="mt-3 text-[var(--public-muted)]">
+            The Gmail API is used to send account invitations, password reset
+            messages, email delivery tests requested by an authorised user,
+            and prayer request or completion notifications. Google receives
+            the authorised sender address, recipient address, subject and
+            message content needed to deliver each message. The intended
+            recipients receive the email. We do not sell Google user data or
+            use it for advertising, and do not share it for purposes unrelated
+            to sending these church emails.
+          </p>
+          <p className="mt-3 text-[var(--public-muted)]">
+            The API server exchanges the church&apos;s OAuth refresh credential
+            for short-lived access tokens and holds those access tokens in
+            server memory while sending. The refresh credential stays in
+            server configuration; neither credential is sent to a user&apos;s
+            browser or written to application logs. The application does not
+            retain Gmail message contents or message copies in its portal
+            database. Its delivery logs may contain a recipient address and
+            delivery status, but not the email body or OAuth credentials.
+            Google handles the sent message under its Gmail account settings
+            and privacy terms.
+          </p>
+          <p className="mt-3 text-[var(--public-muted)]">
+            Access tokens expire and are discarded from server memory. The
+            church keeps the refresh credential only while Gmail API delivery
+            is configured and can revoke it and remove it from server
+            configuration when that delivery method is no longer needed. You
+            can ask the church to correct or delete personal information we
+            hold using the contact details below; copies of sent messages in
+            Gmail are managed through the authorised church mailbox and
+            Google&apos;s retention and deletion controls.
+          </p>
+          <p className="mt-3 text-[var(--public-muted)]">
+            This application does not use Google APIs or Google user data to
+            develop or train AI or machine-learning models, or to create, edit
+            or distribute AI-generated non-consensual intimate imagery (NCII).
+          </p>
+        </section>
+
         <section aria-labelledby="privacy-cookies">
           <h2 id="privacy-cookies" className="public-display text-2xl sm:text-3xl">
             Cookies and similar technology

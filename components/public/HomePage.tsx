@@ -320,6 +320,38 @@ export function HomePage() {
           </Link>
         </div>
       </section>
+
+      <section
+        aria-labelledby="home-portal-heading"
+        className="border-y border-[var(--public-line)] bg-white"
+      >
+        <div className="public-container grid gap-6 py-10 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
+          <div className="max-w-3xl">
+            <p className="public-eyebrow">For invited church members and staff</p>
+            <h2
+              id="home-portal-heading"
+              className="public-display mt-3 text-3xl leading-tight sm:text-4xl"
+            >
+              Church of Christ at Red Cross portal
+            </h2>
+            <p className="mt-4 text-sm leading-7 text-[var(--public-muted)] sm:text-base">
+              Our portal helps authorised church team members manage church
+              records and ministry communications. When Gmail delivery is
+              enabled, the church account uses Google&apos;s Gmail API only to
+              send account invitations, password reset messages and prayer
+              notifications. It does not read Gmail inboxes or contacts.
+            </p>
+            <p className="mt-3 text-sm leading-7 text-[var(--public-muted)]">
+              This portal does not use Google APIs or Google user data to
+              create, edit or distribute AI-generated non-consensual intimate
+              imagery (NCII).
+            </p>
+          </div>
+          <Link href="/login" className="public-button public-button-secondary">
+            Member &amp; staff login <FiArrowUpRight aria-hidden="true" />
+          </Link>
+        </div>
+      </section>
     </>
   );
 }
