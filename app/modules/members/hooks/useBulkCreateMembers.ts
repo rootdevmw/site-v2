@@ -1,21 +1,18 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { api } from "@/lib/api/client";
-import { MemberFormValues } from "../types/member.types";
 import { showSuccess, showError } from "@/lib/toast";
+import { importMembers } from "../api/member-import";
 
 type BulkCreateVariables = {
-  members: MemberFormValues[];
+  file: File;
 };
 
 export function useBulkCreateMembers() {
   const qc = useQueryClient();
 
   return useMutation({
-    mutationFn: async ({ members }: BulkCreateVariables) => {
-      await Promise.all(members.map((data) => api.post("/members", data)));
-    },
-    onSuccess: (_res, vars) => {
-      showSuccess(`${vars.members.length} member(s) created`);
+    mutationFn: ({ file }: BulkCreateVariables) => importMembers(file),
+    onSuccess: (counts) => {
+      showSuccess(`${counts.created} new member(s), ${counts.updated} updated, ${counts.skipped} skipped`);
       qc.invalidateQueries({ queryKey: ["members"] });
     },
     onError: () => {

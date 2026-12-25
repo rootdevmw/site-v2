@@ -7,7 +7,7 @@ export { memberPrefixes } from "./member-titles";
 
 export type DirectoryKind = "members" | "ministries" | "homecells";
 export const directoryInfo = {
-  members: { title: "Members", singular: "member", description: "People, connections, and life in our church community.", searchLabel: "First or last name" },
+  members: { title: "Members", singular: "member", description: "People, connections, and life in our church community.", searchLabel: "Name or member ID" },
   ministries: { title: "Ministries", singular: "ministry", description: "Find a ministry, explore its purpose, and connect with its leaders.", searchLabel: "Ministry name" },
   homecells: { title: "Homecells", singular: "homecell", description: "Local communities, their meeting locations, and the people who lead them.", searchLabel: "Name or location" },
 } as const;
@@ -46,14 +46,14 @@ export function directoryHref(kind: DirectoryKind, filters: DirectoryFilters) {
 
 export type DirectoryPerson = { id: string; firstName: string; lastName: string };
 export type DirectoryEntry = {
-  id: string; name: string; purpose?: string; location?: string; phone?: string; status?: string; prefix?: string;
+  id: string; name: string; purpose?: string; location?: string; phone?: string; status?: string; prefix?: string; memberNumber?: string;
   leader?: DirectoryPerson | null; overseer?: DirectoryPerson | null; memberCount?: number;
 };
 export type DirectoryPage = { data: DirectoryEntry[]; total: number; limit: number };
 export type DirectoryHomecell = Homecell & { members?: GroupMemberPayload; deletedAt?: string | null };
 
 export function memberDirectoryEntry(member: Member): DirectoryEntry {
-  return { id: member.id, name: [member.firstName, member.lastName].filter(Boolean).join(" ") || "Unnamed person", phone: member.phone, status: member.status, prefix: member.prefix ? normalizeMemberPrefix(member.prefix) : member.prefix, location: member.location };
+  return { id: member.id, name: [member.firstName, member.middleName, member.lastName].filter(Boolean).join(" ") || "Unnamed person", memberNumber: member.memberNumber, phone: member.phone, status: member.status, prefix: member.prefix ? normalizeMemberPrefix(member.prefix) : member.prefix, location: member.location };
 }
 
 export function groupDirectoryEntry(group: Ministry | DirectoryHomecell): DirectoryEntry {

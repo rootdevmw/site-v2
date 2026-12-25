@@ -35,6 +35,36 @@ import { InlineLoader } from "@/components/ui/InlineLoader";
 import { RecordActionDialog } from "@/components/records/RecordActionDialog";
 import type { RelatedRecord } from "@/lib/utils/record-details";
 
+const REGISTER_FIELDS = [
+  { key: "memberNumber", label: "ID", maxLength: 100 },
+  { key: "middleName", label: "Middle name", maxLength: 191 },
+  { key: "emailAddress", label: "E-mail address", maxLength: 191, type: "email" },
+  { key: "postalAddress", label: "Postal address", maxLength: 5000, multiline: true },
+  { key: "physicalAddress", label: "Physical address", maxLength: 5000, multiline: true },
+  { key: "dateOfBirthKnown", label: "Is the date of birth known?", maxLength: 50 },
+  { key: "dateOfBirthText", label: "Date of birth", maxLength: 100 },
+  { key: "baptismDateKnown", label: "Is the baptism date or year known?", maxLength: 50 },
+  { key: "baptismDateText", label: "Date or year of baptism", maxLength: 100 },
+  { key: "maritalStatus", label: "Marital status", maxLength: 191 },
+  { key: "ownChildren", label: "Names of own children", maxLength: 5000, multiline: true },
+  { key: "dependentChildren", label: "Names of dependent children", maxLength: 5000, multiline: true },
+  { key: "employmentStatus", label: "Employment status", maxLength: 191 },
+  { key: "educationalQualifications", label: "Educational qualifications", maxLength: 5000, multiline: true },
+  { key: "belongsToHomeCell", label: "Do you belong to a home cell?", maxLength: 50 },
+  { key: "homeCellAffiliation", label: "Home cell affiliation", maxLength: 191 },
+  { key: "lastCongregation", label: "Last congregation before Redcross", maxLength: 191 },
+  { key: "joinedChurchDateKnown", label: "Is the date of joining known?", maxLength: 50 },
+  { key: "joinedChurchDateText", label: "Date added to Church of Christ", maxLength: 100 },
+  { key: "homeVillage", label: "Home village", maxLength: 191 },
+  { key: "traditionalAuthority", label: "Home traditional authority", maxLength: 191 },
+  { key: "homeDistrict", label: "Home district", maxLength: 191 },
+  { key: "nextOfKin", label: "Next of kin", maxLength: 191 },
+  { key: "nextOfKinPhone", label: "Next of kin phone number(s)", maxLength: 191, type: "tel" },
+  { key: "householdHeadName", label: "Head of household", maxLength: 191 },
+  { key: "householdHeadIsMember", label: "Is the head of household a member?", maxLength: 50 },
+  { key: "householdHeadPhone", label: "Head of household phone", maxLength: 191, type: "tel" },
+] as const;
+
 function Field({
   id,
   label,
@@ -112,6 +142,7 @@ export function MemberForm({
     isBaptized,
     imageUrl,
     firstName,
+    middleName,
     lastName,
     ministryIds,
     homecellId,
@@ -122,6 +153,7 @@ export function MemberForm({
       "isBaptized",
       "imageUrl",
       "firstName",
+      "middleName",
       "lastName",
       "ministryIds",
       "homecellId",
@@ -244,7 +276,8 @@ export function MemberForm({
     else router.push(backHref);
   }
   const name =
-    [firstName, lastName].filter(Boolean).join(" ").trim() || "New member";
+    [firstName, middleName, lastName].filter(Boolean).join(" ").trim() ||
+    "New member";
   const selectedMinistries = new Set(ministryIds ?? []);
   const ministryOptions = new Map(
     (ministries.data ?? []).map((entry) => [entry.id, entry]),
@@ -267,12 +300,14 @@ export function MemberForm({
   const labels: Partial<Record<keyof MemberFormValues, string>> = {
     prefix: "Church title",
     firstName: "First name",
+    middleName: "Middle name",
     lastName: "Last name",
     phone: "Phone",
     status: "Membership status",
     baptismDate: "Baptism date",
     imageUrl: "Photo",
     location: "Location",
+    memberNumber: "ID",
     ministryIds: "Ministries",
     homecellId: "Homecell",
     bio: "Biography",
@@ -402,21 +437,51 @@ export function MemberForm({
         </div>
       </RecordSection>
       <RecordSection
+        title="Member register details"
+        description="The fields from the Church of Christ at Redcross member register. Leave a field blank when the register does not provide a value."
+      >
+        <div className="member-form-grid">
+          {REGISTER_FIELDS.map((field) => (
+            <Field
+              key={field.key}
+              id={"member-" + field.key}
+              label={field.label}
+              error={errors[field.key]?.message}
+            >
+              {"multiline" in field && field.multiline ? (
+                <textarea
+                  {...form.register(field.key)}
+                  {...inputProps(field.key)}
+                  maxLength={field.maxLength}
+                  rows={3}
+                />
+              ) : (
+                <input
+                  {...form.register(field.key)}
+                  {...inputProps(field.key)}
+                  maxLength={field.maxLength}
+                  type={"type" in field ? field.type : "text"}
+                />
+              )}
+            </Field>
+          ))}
+        </div>
+      </RecordSection>
+      <RecordSection
         title="Church life"
         description="Record the person's church title, membership and baptism."
       >
         <div className="member-form-grid">
           <Field
             id="member-prefix"
-            label="Church title *"
+            label="Church title"
             error={errors.prefix?.message}
           >
             <select
               {...form.register("prefix")}
               {...inputProps("prefix")}
-              required
             >
-              <option value="">Choose a title</option>
+              <option value="">Not recorded</option>
               {["PASTOR", "DEACON", "SISTER", "BROTHER"].map(
                 (value) => (
                   <option key={value} value={value}>

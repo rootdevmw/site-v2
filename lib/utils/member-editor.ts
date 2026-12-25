@@ -2,7 +2,53 @@ import type { MemberFormValues } from "@/app/modules/members/types/member.types"
 import { getChurchDateInputValue } from "./church-date";
 export function memberEditorDefaults(data?: Partial<MemberFormValues>) {
   const date = data?.baptismDate ? new Date(data.baptismDate) : null;
-  return { firstName: "", lastName: "", phone: "", location: "", homecellId: "", ministryIds: [], isBaptized: false, bio: "", imageUrl: "", ...data, baptismDate: data?.isBaptized && date && Number.isFinite(date.getTime()) ? getChurchDateInputValue(date) : "" };
+  return {
+    memberNumber: "",
+    firstName: "",
+    middleName: "",
+    lastName: "",
+    phone: "",
+    emailAddress: "",
+    postalAddress: "",
+    physicalAddress: "",
+    dateOfBirthKnown: "",
+    dateOfBirthText: "",
+    baptismDateKnown: "",
+    baptismDateText: "",
+    maritalStatus: "",
+    ownChildren: "",
+    dependentChildren: "",
+    employmentStatus: "",
+    educationalQualifications: "",
+    belongsToHomeCell: "",
+    homeCellAffiliation: "",
+    lastCongregation: "",
+    joinedChurchDateKnown: "",
+    joinedChurchDateText: "",
+    homeVillage: "",
+    traditionalAuthority: "",
+    homeDistrict: "",
+    nextOfKin: "",
+    nextOfKinPhone: "",
+    householdHeadName: "",
+    householdHeadIsMember: "",
+    householdHeadPhone: "",
+    prefix: "" as const,
+    status: "MEMBER" as const,
+    location: "",
+    homecellId: "",
+    ministryIds: [],
+    isBaptized: false,
+    bio: "",
+    imageUrl: "",
+    ...Object.fromEntries(
+      Object.entries(data ?? {}).map(([key, value]) => [key, value ?? ""]),
+    ),
+    baptismDate:
+      data?.isBaptized && date && Number.isFinite(date.getTime())
+        ? getChurchDateInputValue(date)
+        : "",
+  };
 }
 export function memberEditorPayload(values: MemberFormValues, changed: { homecell?: boolean; ministries?: boolean }) {
   const { homecellId, ministryIds, ...fields } = values;

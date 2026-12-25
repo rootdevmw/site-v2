@@ -9,7 +9,7 @@ import { RecordRichText } from "./RecordRichText";
 import { RecordHistoryLink } from "./RecordHistoryLink";
 
 export function MemberRecordView({ member }: { member: MemberDetails }) {
-  const name = [member.firstName, member.lastName].filter(Boolean).join(" ").trim() || "Unnamed member";
+  const name = [member.firstName, member.middleName, member.lastName].filter(Boolean).join(" ").trim() || "Unnamed member";
   const initials = [member.firstName, member.lastName].map((part) => part?.trim().charAt(0)).filter(Boolean).join("").toUpperCase();
   const phoneHref = getPhoneHref(member.phone);
   return <RecordPage>
@@ -25,7 +25,37 @@ export function MemberRecordView({ member }: { member: MemberDetails }) {
         <RecordSection title="Contact & location" description="Details recorded in the church directory.">
           <RecordFields>
             <RecordField label="Phone number">{phoneHref ? <a href={phoneHref}><FiPhone aria-hidden="true" /><span className="min-w-0 wrap-anywhere">{member.phone}</span></a> : member.phone}</RecordField>
+            <RecordField label="E-mail address">{member.emailAddress}</RecordField>
             <RecordField label="Location">{member.location}</RecordField>
+            <RecordField label="Postal address">{member.postalAddress}</RecordField>
+            <RecordField label="Physical address">{member.physicalAddress}</RecordField>
+          </RecordFields>
+        </RecordSection>
+        <RecordSection title="Member register details" description="Personal, household and church information from the member register.">
+          <RecordFields>
+            <RecordField label="ID">{member.memberNumber}</RecordField>
+            <RecordField label="Date of birth known">{member.dateOfBirthKnown}</RecordField>
+            <RecordField label="Date of birth">{member.dateOfBirthText}</RecordField>
+            <RecordField label="Baptism date or year known">{member.baptismDateKnown}</RecordField>
+            <RecordField label="Baptism date or year">{member.baptismDateText}</RecordField>
+            <RecordField label="Marital status">{member.maritalStatus}</RecordField>
+            <RecordField label="Names of own children">{member.ownChildren}</RecordField>
+            <RecordField label="Names of dependent children">{member.dependentChildren}</RecordField>
+            <RecordField label="Employment status">{member.employmentStatus}</RecordField>
+            <RecordField label="Educational qualifications">{member.educationalQualifications}</RecordField>
+            <RecordField label="Belongs to a home cell">{member.belongsToHomeCell}</RecordField>
+            <RecordField label="Home cell affiliation">{member.homeCellAffiliation}</RecordField>
+            <RecordField label="Last congregation before Redcross">{member.lastCongregation}</RecordField>
+            <RecordField label="Date of joining known">{member.joinedChurchDateKnown}</RecordField>
+            <RecordField label="Date added to Church of Christ">{member.joinedChurchDateText}</RecordField>
+            <RecordField label="Home village">{member.homeVillage}</RecordField>
+            <RecordField label="Home traditional authority">{member.traditionalAuthority}</RecordField>
+            <RecordField label="Home district">{member.homeDistrict}</RecordField>
+            <RecordField label="Next of kin">{member.nextOfKin}</RecordField>
+            <RecordField label="Next of kin phone number(s)">{member.nextOfKinPhone}</RecordField>
+            <RecordField label="Head of household">{member.householdHeadName}</RecordField>
+            <RecordField label="Head of household is a member">{member.householdHeadIsMember}</RecordField>
+            <RecordField label="Head of household phone">{member.householdHeadPhone}</RecordField>
           </RecordFields>
         </RecordSection>
         <RecordSection title="Church life">
@@ -48,7 +78,7 @@ export function MemberRecordView({ member }: { member: MemberDetails }) {
         <RecordSection title="Ministries" aside={<span>{member.ministries.length} assigned</span>}>
           <RecordRelatedList records={member.ministries} baseHref="/dashboard/ministries" emptyMessage="No ministry assignments are recorded. Update the profile to add an assignment." />
         </RecordSection>
-        <RecordSection title="Directory reference"><RecordFields><RecordField label="Member ID">{member.id}</RecordField></RecordFields><RecordHistoryLink entity="Member" id={member.id} /></RecordSection>
+        <RecordSection title="Directory reference"><RecordFields><RecordField label="Profile record ID">{member.id}</RecordField></RecordFields><RecordHistoryLink entity="Member" id={member.id} /></RecordSection>
       </aside>
     </div>
   </RecordPage>;

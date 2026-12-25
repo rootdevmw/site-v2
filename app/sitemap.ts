@@ -29,5 +29,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: path === "/" ? 1 : path === "/plan-visit" ? 0.9 : 0.7,
     }),
   );
-  return [...landingPages, ...(await loadPublicSitemap())];
+  // Keep the core sitemap available if the API is temporarily unreachable.
+  // Dynamic public records are included whenever discovery succeeds.
+  let publicRecords: MetadataRoute.Sitemap = [];
+  try {
+    publicRecords = await loadPublicSitemap();
+  } catch {
+    // Landing pages still give crawlers useful URLs during an API outage.
+  }
+  return [...landingPages, ...publicRecords];
 }

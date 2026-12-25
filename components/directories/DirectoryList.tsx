@@ -22,7 +22,7 @@ export function DirectoryList({ kind, records, onDelete, busy = false }: { kind:
       <div className="directory-identity">
         <span aria-hidden="true" className="directory-initials">{entry.name.split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0]).join("").toUpperCase()}</span>
         <div className="min-w-0"><h2><Link href={href}>{entry.name}</Link></h2>
-          {kind === "members" && <p className="directory-caption">{entry.prefix ? readableRecordLabel(entry.prefix) + " · " : ""}Profile #{entry.id}</p>}
+          {kind === "members" && <p className="directory-caption">{entry.prefix ? readableRecordLabel(entry.prefix) + " · " : ""}{entry.memberNumber ? "Member ID " + entry.memberNumber : "Profile #" + entry.id}</p>}
           {kind === "ministries" && <p className="directory-purpose">{entry.purpose || "Purpose not provided"}</p>}
           {kind === "homecells" && <p className="directory-caption">{entry.location || "Location not provided"}</p>}
         </div>

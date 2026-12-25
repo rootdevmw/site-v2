@@ -20,7 +20,7 @@ export type MemberDetailPayload = Omit<MemberDetails, "bio" | "ministries" | "pr
 export function normalizeMemberDetails(member: MemberDetailPayload): MemberDetails {
   return {
     ...member,
-    prefix: normalizeMemberPrefix(member.prefix),
+    prefix: normalizeMemberPrefix(member.prefix) as MemberFormValues["prefix"],
     bio: typeof member.bio === "string" ? member.bio : member.bio?.bio ?? "",
     isBaptized: member.baptized ?? member.isBaptized,
     ministries: getRelatedMinistries(member.ministries),
