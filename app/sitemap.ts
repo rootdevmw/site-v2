@@ -18,6 +18,8 @@ const publicLandingPaths = [
   "/live",
   "/broadcasts",
   "/prayer-request",
+  "/privacy-policy",
+  "/terms-of-service",
 ];
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const landingPages: MetadataRoute.Sitemap = publicLandingPaths.map(

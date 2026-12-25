@@ -52,7 +52,13 @@ export function PublicFooter() {
         </div>
         <div className="flex flex-col gap-4 border-t border-white/15 py-6 text-xs text-stone-400 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} {church.name}. All rights reserved.</p>
-          <Link href="/login" className="inline-flex min-h-11 items-center gap-2 text-stone-300 hover:text-white">Member & staff login <FiArrowUpRight aria-hidden="true" /></Link>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <nav aria-label="Legal information" className="flex flex-wrap gap-x-5 gap-y-2">
+              <Link href="/privacy-policy" className="inline-flex min-h-11 items-center text-stone-300 hover:text-white">Privacy Policy</Link>
+              <Link href="/terms-of-service" className="inline-flex min-h-11 items-center text-stone-300 hover:text-white">Terms of Service</Link>
+            </nav>
+            <Link href="/login" className="inline-flex min-h-11 items-center gap-2 text-stone-300 hover:text-white">Member & staff login <FiArrowUpRight aria-hidden="true" /></Link>
+          </div>
         </div>
       </div>
     </footer>

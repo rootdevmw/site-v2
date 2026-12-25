@@ -63,6 +63,17 @@ export function AccountShell({
               <p>{description}</p>
             </header>
             {children}
+            <nav
+              aria-label="Legal information"
+              className="mt-6 flex flex-wrap gap-x-5 gap-y-2 border-t border-[#e7e0d5] pt-4 text-xs"
+            >
+              <Link href="/privacy-policy" className="account-link">
+                Privacy Policy
+              </Link>
+              <Link href="/terms-of-service" className="account-link">
+                Terms of Service
+              </Link>
+            </nav>
           </main>
         </div>
       </div>
