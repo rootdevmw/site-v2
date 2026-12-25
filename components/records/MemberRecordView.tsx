@@ -19,28 +19,55 @@ import { RecordHistoryLink } from "./RecordHistoryLink";
 
 type MemberDetailField = { label: string; value: ReactNode };
 
-function MemberDetailGroup({
-  title,
+function MemberDetailTable({
   fields,
+  emptyMessage,
 }: {
-  title: string;
   fields: MemberDetailField[];
+  emptyMessage?: string;
 }) {
   const populated = fields.filter(
     ({ value }) => value !== null && value !== undefined && value !== "",
   );
-  if (!populated.length) return null;
+  if (!populated.length) {
+    return emptyMessage ? <p className="record-empty">{emptyMessage}</p> : null;
+  }
 
   return (
-    <section className="member-detail-group" aria-label={title}>
+    <dl className="member-detail-table">
+      {populated.map(({ label, value }) => (
+        <div className="member-detail-row" key={label}>
+          <dt>{label}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+function MemberDetailGroup({
+  title,
+  fields,
+  wide = false,
+}: {
+  title: string;
+  fields: MemberDetailField[];
+  wide?: boolean;
+}) {
+  const populated = fields.some(
+    ({ value }) => value !== null && value !== undefined && value !== "",
+  );
+  if (!populated) return null;
+
+  return (
+    <section
+      className={
+        "member-detail-group" + (wide ? " member-detail-group-wide" : "")
+      }
+      aria-label={title}
+    >
       <h3>{title}</h3>
-      <RecordFields>
-        {populated.map(({ label, value }) => (
-          <RecordField key={label} label={label}>
-            {value}
-          </RecordField>
-        ))}
-      </RecordFields>
+      <MemberDetailTable fields={fields} />
     </section>
   );
 }
@@ -146,9 +173,7 @@ export function MemberRecordView({ member }: { member: MemberDetails }) {
         eyebrow="Member profile"
         title={name}
         description={
-          member.location
-            ? "Directory location: " + member.location
-            : undefined
+          member.location ? "Directory location: " + member.location : undefined
         }
         identity={
           <RecordAvatar
@@ -212,27 +237,30 @@ export function MemberRecordView({ member }: { member: MemberDetails }) {
             title="Contact details"
             description="Ways to reach this member and their directory location."
           >
-            <RecordFields>
-              <RecordField label="Phone number">
-                {phoneHref ? (
-                  <a href={phoneHref}>{member.phone}</a>
-                ) : (
-                  member.phone
-                )}
-              </RecordField>
-              <RecordField label="E-mail address">
-                {member.emailAddress ? (
-                  <a href={"mailto:" + member.emailAddress}>
-                    {member.emailAddress}
-                  </a>
-                ) : (
-                  member.emailAddress
-                )}
-              </RecordField>
-              <RecordField label="Directory location">
-                {member.location}
-              </RecordField>
-            </RecordFields>
+            <MemberDetailTable
+              fields={[
+                {
+                  label: "Phone number",
+                  value: phoneHref ? (
+                    <a href={phoneHref}>{member.phone}</a>
+                  ) : (
+                    member.phone
+                  ),
+                },
+                {
+                  label: "E-mail address",
+                  value: member.emailAddress ? (
+                    <a href={"mailto:" + member.emailAddress}>
+                      {member.emailAddress}
+                    </a>
+                  ) : (
+                    member.emailAddress
+                  ),
+                },
+                { label: "Directory location", value: member.location },
+              ]}
+              emptyMessage="No contact details have been recorded yet."
+            />
           </RecordSection>
 
           <RecordSection
@@ -246,6 +274,7 @@ export function MemberRecordView({ member }: { member: MemberDetails }) {
                     key={title}
                     title={title}
                     fields={fields}
+                    wide={title === "Home and household"}
                   />
                 ))}
               </div>
