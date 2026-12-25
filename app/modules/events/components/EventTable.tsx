@@ -21,6 +21,7 @@ export function EventTable({
       data={data}
       isLoading={isLoading}
       emptyMessage="No events found"
+      ariaLabel="Events"
       columns={[
         { header: "Title", accessor: "title" },
         { header: "Type", render: (e) => e.type?.name },

@@ -21,6 +21,7 @@ export function PublicationTable({
       data={data}
       isLoading={isLoading}
       emptyMessage="No publications found"
+      ariaLabel="Publications"
       columns={[
         { header: "Title", accessor: "title" },
         {

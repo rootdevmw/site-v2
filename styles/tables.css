@@ -1,0 +1,18 @@
+.model-table-shell { min-width: 0; max-width: 100%; overflow: hidden; border: 1px solid var(--border-soft); border-radius: 1rem; background: var(--card-bg); }
+.model-table-scroll { max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; }
+.model-table { width: 100%; border-collapse: separate; border-spacing: 0; color: var(--text-primary); font-size: .875rem; text-align: left; }
+.model-table thead { background: #f8f4ed; }
+.model-table th { padding: .85rem 1rem; border-bottom: 1px solid var(--border-soft); color: var(--text-secondary); font-size: .6875rem; line-height: 1.7; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+.model-table td { max-width: 22rem; padding: .85rem 1rem; border-bottom: 1px solid var(--border-soft); line-height: 1.7; vertical-align: middle; overflow-wrap: anywhere; }
+.model-table tbody tr:last-child td { border-bottom: 0; }
+.model-table tbody tr:nth-child(even) td { background: #fdfbf8; }
+.model-table tbody tr:hover td { background: #fff7e8; }
+.model-table tbody tr[tabindex="0"] { cursor: pointer; }
+.model-table tbody tr[tabindex="0"]:focus-visible { outline: 2px solid var(--brand-focus); outline-offset: -2px; }
+.model-table-actions { display: flex; min-width: 7.5rem; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: .4rem; }
+.model-table-actions :where(button, a) { display: inline-flex; min-height: 2.5rem; align-items: center; justify-content: center; border-radius: .5rem; padding: .45rem .65rem; font-size: .75rem; line-height: 1.5; font-weight: 700; }
+.model-table-actions :where(button, a):hover { background: var(--brand-soft); }
+.model-table-skeleton { height: 1rem; border-radius: .35rem; background: #eee8df; }
+@media (prefers-reduced-motion: no-preference) {
+  .model-table tbody tr td { transition: background-color .15s ease; }
+}

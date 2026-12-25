@@ -20,6 +20,7 @@ export function ContentTable({
       data={data}
       isLoading={isLoading}
       emptyMessage="No content found"
+      ariaLabel="Content"
       columns={[
         { header: "Title", accessor: "title" },
         { header: "Type", render: (c) => c.type?.name },

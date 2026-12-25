@@ -21,6 +21,7 @@ export function StreamTable({
       data={data}
       isLoading={isLoading}
       emptyMessage="No streams found"
+      ariaLabel="Streams"
       columns={[
         { header: "Title", accessor: "title" },
         {
