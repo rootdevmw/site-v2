@@ -182,7 +182,7 @@ export function groupPeople(group: PublicGroup) {
   const result = new Map<string, PublicLeader & { roles: string[] }>();
   for (const [role, member] of [
     ["Leader", group.leader],
-    ["Overseer", group.overseer],
+    [group.kind === "ministry" ? "Overseeing pastor" : "Overseer", group.overseer],
   ] as const) {
     if (
       !member ||
