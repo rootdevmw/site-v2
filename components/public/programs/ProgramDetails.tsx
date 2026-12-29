@@ -92,7 +92,7 @@ export async function ProgramDetails({
         title={`${programLabel(result.program)} — ${programDateLabel(result.program)}`}
         parent="/programs"
       />
-      <section className="public-container public-section-tight">
+      <section className="public-container public-page-intro">
         <Link href={from} className="public-text-link">
           <FiArrowLeft aria-hidden="true" />
           Back to programs
@@ -100,18 +100,18 @@ export async function ProgramDetails({
         <div className="public-detail-grid">
           <header className="public-detail-intro min-w-0">
             <p className="public-eyebrow">Program · {state.label}</p>
-            <h1 className="public-display mt-4 text-[clamp(2.5rem,5vw,4.5rem)] leading-[1.1] wrap-anywhere">
+            <h1 className="public-display public-page-title mt-3 wrap-anywhere">
               {programLabel(program)}
             </h1>
-            <p className="mt-5 text-lg font-semibold leading-8">
+            <p className="mt-4 text-base font-semibold leading-7">
               <time dateTime={program.date}>{programDateLabel(program)}</time>
             </p>
-            <p className="mt-5 max-w-xl text-base leading-8 text-[var(--public-muted)]">
+            <p className="mt-3 max-w-xl text-base leading-7 text-[var(--public-muted)]">
               {state.label === "Past program"
                 ? "This program is from a past date. You can read its planned order here, or explore programs for today and the days ahead."
                 : "Follow the planned order of activities and see who is helping lead this gathering."}
             </p>
-            <div className="mt-6 flex flex-wrap gap-3">
+            <div className="mt-4 flex flex-wrap gap-3">
               <a
                 href="#program-order"
                 className="public-button public-button-primary"

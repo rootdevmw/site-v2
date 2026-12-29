@@ -40,6 +40,16 @@
 .public-section-tight {
   padding-block: clamp(1.5rem, 3vw, 2.5rem);
 }
+.public-page-intro {
+  padding-block: clamp(1rem, 1.8vw, 1.5rem);
+}
+.public-page-intro-featured {
+  padding-block: clamp(1.25rem, 2vw, 1.75rem);
+}
+.public-page-title {
+  font-size: clamp(2.25rem, 4vw, 3.5rem);
+  line-height: 1.08;
+}
 .public-section-end {
   padding-bottom: clamp(2rem, 4vw, 3.5rem);
 }

@@ -121,23 +121,23 @@ export async function GroupDetails({
         title={group.name}
         parent={kind === "ministry" ? "/ministries" : "/homecells"}
       />
-      <header className="public-container public-section-tight">
+      <header className="public-container public-page-intro">
         <Link href={from} className="public-text-link">
           <FiArrowLeft aria-hidden="true" />
           Back to {kind === "ministry" ? "ministries" : "homecells"}
         </Link>
-        <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(22rem,0.8fr)] lg:items-center lg:gap-10">
+        <div className="mt-4 grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(22rem,0.8fr)] lg:items-center lg:gap-8">
           <div className="min-w-0">
             <p className="public-eyebrow">
               {kind === "ministry"
                 ? "Serve with us · Ministry"
                 : "Life together · Homecell"}
             </p>
-            <h1 className="public-display mt-4 text-[clamp(2.5rem,5vw,4.5rem)] leading-[1.1] wrap-anywhere">
+            <h1 className="public-display public-page-title mt-3 wrap-anywhere">
               {group.name}
             </h1>
             {purpose && (
-              <p className="mt-6 max-w-2xl text-base leading-8 text-[var(--public-muted)] wrap-anywhere sm:text-lg">
+              <p className="mt-4 max-w-2xl text-base leading-7 text-[var(--public-muted)] wrap-anywhere">
                 {purpose}
               </p>
             )}
@@ -151,17 +151,17 @@ export async function GroupDetails({
               </p>
             )}
           </div>
-          <div className="min-w-0 rounded-2xl border border-[var(--public-line)] bg-white p-6">
-            <h2 className="public-display text-2xl">
+          <div className="min-w-0 rounded-2xl border border-[var(--public-line)] bg-white p-5">
+            <h2 className="public-display text-xl sm:text-2xl">
               Interested in taking part?
             </h2>
-            <p className="mt-3 text-sm leading-7 text-[var(--public-muted)]">
+            <p className="mt-2 text-sm leading-6 text-[var(--public-muted)]">
               Ask the church team about this {kind} and what your next step
               could be.
             </p>
             <a
               href={groupEnquiryHref(group)}
-              className="public-button public-button-primary mt-5 w-full"
+              className="public-button public-button-primary mt-4 w-full"
             >
               <FiMessageCircle aria-hidden="true" className="shrink-0" />
               Ask on WhatsApp{" "}

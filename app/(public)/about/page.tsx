@@ -53,20 +53,20 @@ export default function AboutPage() {
   return (
     <>
       <PageStructuredData path="/about" />
-      <section className="public-container grid items-center gap-8 public-section-tight lg:grid-cols-[1fr_1.05fr] lg:gap-10">
+      <section className="public-container grid items-center gap-6 public-page-intro lg:grid-cols-[1fr_1.05fr] lg:gap-8">
         <div className="min-w-0">
           <p className="public-eyebrow">About our church · Blantyre, Malawi</p>
-          <h1 className="public-display mt-5 text-[clamp(2.75rem,5vw,4.75rem)] leading-[1.1]">
+          <h1 className="public-display public-page-title mt-3">
             Following Christ.
             <br />
             Sharing His gospel.
           </h1>
-          <p className="mt-6 max-w-xl text-base leading-8 text-[var(--public-muted)] sm:text-lg">
+          <p className="mt-4 max-w-xl text-base leading-7 text-[var(--public-muted)]">
             We are {church.name}, a congregation seeking to follow Jesus and the
             teaching of the New Testament. We share His gospel and help people
             grow as disciples, following His command in Matthew 28:19–20.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-5 flex flex-wrap gap-3">
             <Link
               href="/plan-visit"
               className="public-button public-button-primary"
@@ -82,7 +82,7 @@ export default function AboutPage() {
           </div>
         </div>
         <figure className="min-w-0">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem] bg-[#e7e0d5]">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem] bg-[#e7e0d5] lg:h-[20rem] lg:aspect-auto">
             <Image
               src={worshipPhoto}
               alt="The congregation gathered for worship at Red Cross"

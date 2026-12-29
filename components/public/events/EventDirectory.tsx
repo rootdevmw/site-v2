@@ -30,31 +30,31 @@ import { homecellGathering } from "@/config/church";
 export function EventDirectory({ filters }: { filters: EventFilters }) {
   return (
     <>
-      <header className="public-container grid gap-8 public-section-tight lg:grid-cols-[1.2fr_0.8fr] lg:items-end lg:gap-10">
+      <header className="public-container grid gap-6 public-page-intro lg:grid-cols-[1.2fr_0.8fr] lg:items-center lg:gap-8">
         <div className="min-w-0">
           <p className="public-eyebrow">Events · Come together</p>
-          <h1 className="public-display mt-5 max-w-3xl text-[clamp(2.75rem,5vw,4.75rem)] leading-[1.1]">
+          <h1 className="public-display public-page-title mt-3 max-w-3xl">
             Faith, friendship,
             <br />
             and shared moments.
           </h1>
-          <p className="mt-6 max-w-xl text-base leading-8 text-[var(--public-muted)] sm:text-lg">
+          <p className="mt-4 max-w-xl text-base leading-7 text-[var(--public-muted)]">
             Find gatherings at Red Cross, make time to be together, and discover
             your next step in our church community.
           </p>
           <a
             href="#event-directory"
-            className="public-button public-button-primary mt-7"
+            className="public-button public-button-primary mt-5"
           >
             Explore gatherings <FiArrowRight aria-hidden="true" />
           </a>
         </div>
         <div className="min-w-0 border-l-2 border-[var(--public-accent)] pl-6">
           <p className="public-eyebrow">Your first visit</p>
-          <h2 className="public-display mt-3 text-3xl leading-tight">
+          <h2 className="public-display mt-2 text-2xl leading-tight sm:text-3xl">
             A warm welcome awaits.
           </h2>
-          <p className="mt-4 text-sm leading-7 text-[var(--public-muted)]">
+          <p className="mt-3 text-sm leading-6 text-[var(--public-muted)]">
             You are welcome to join our Sunday worship. Find service times,
             directions and what to expect before you arrive.
           </p>

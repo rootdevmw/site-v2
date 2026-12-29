@@ -98,7 +98,7 @@
   min-width: 0;
   grid-template-columns: minmax(0, 1fr);
   gap: 2rem;
-  padding-block: 2rem 2.5rem;
+  padding-block: 1.5rem 2rem;
 }
 .heroCopy,
 .logoComposition {
@@ -114,7 +114,7 @@
 }
 .title {
   margin-top: 0.8rem;
-  font-size: clamp(3.15rem, 7.2vw, 6.4rem);
+  font-size: clamp(2.75rem, 5.5vw, 4.75rem);
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.075em;
@@ -838,7 +838,7 @@
 
 @media (min-width: 40rem) {
   .heroGrid {
-    padding-block: 2.5rem 3rem;
+    padding-block: 1.75rem 2rem;
   }
   .facts {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -868,7 +868,7 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr);
     align-items: center;
     column-gap: clamp(2rem, 4vw, 4rem);
-    padding-block: 2.5rem 3rem;
+    padding-block: 1.75rem 2rem;
   }
   .logoComposition {
     padding-top: 0.75rem;

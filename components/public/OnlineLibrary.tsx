@@ -77,14 +77,14 @@ export function LibraryListing({
     path = pathFor(kind);
   return (
     <>
-      <header className="public-container grid items-start gap-8 public-section-tight lg:grid-cols-[1.2fr_0.8fr] lg:gap-10">
+      <header className="public-container grid items-center gap-6 public-page-intro lg:grid-cols-[1.2fr_0.8fr] lg:gap-8">
         <div className="min-w-0">
           <p className="public-eyebrow">
             {live
               ? "Online worship · Stay connected"
               : "Publications · Church life"}
           </p>
-          <h1 className="public-display mt-5 text-[clamp(2.75rem,5vw,4.75rem)] leading-[1.1]">
+          <h1 className="public-display public-page-title mt-3">
             {live ? (
               <>
                 Worship with us,
@@ -99,14 +99,22 @@ export function LibraryListing({
               </>
             )}
           </h1>
-          <p className="mt-6 max-w-xl text-base leading-8 text-[var(--public-muted)]">
+          <p className="mt-4 max-w-xl text-base leading-7 text-[var(--public-muted)]">
             {live
               ? "Find scheduled gatherings and earlier recordings. Visit Live to join the current broadcast."
               : "Read updates, teaching and encouragement from the life of our church. Open an edition to read or save its document."}
           </p>
+          {live && (
+            <Link
+              href="/live"
+              className="public-button public-button-secondary mt-4"
+            >
+              Check the live broadcast <FiArrowRight aria-hidden="true" />
+            </Link>
+          )}
         </div>
-        <aside className="min-w-0 rounded-2xl border border-[var(--public-line)] bg-white p-5 sm:p-6">
-          <h2 className="public-display mb-5 text-2xl">Join us in person.</h2>
+        <aside className="min-w-0 rounded-2xl border border-[var(--public-line)] bg-white p-5">
+          <h2 className="public-display mb-3 text-2xl">Join us in person.</h2>
           <ServiceTimes />
           <Link href="/plan-visit" className="public-text-link mt-4">
             Plan your first visit
@@ -114,13 +122,6 @@ export function LibraryListing({
           </Link>
         </aside>
       </header>
-      {live && (
-        <div className="public-container pb-6">
-          <Link href="/live" className="public-button public-button-secondary">
-            Check the live broadcast <FiArrowRight aria-hidden="true" />
-          </Link>
-        </div>
-      )}
       <section
         className="public-container public-section-end"
         aria-label={live ? "Broadcast library" : "Publication library"}
@@ -540,22 +541,22 @@ export async function OnlineDetails({
             : undefined
         }
       />
-      <header className="public-container public-section-tight">
+      <header className="public-container public-page-intro">
         <Link href={from} className="public-text-link">
           <FiArrowLeft aria-hidden="true" />
           Back to {kind === "streams" ? "broadcasts" : "publications"}
         </Link>
-        <div className="mt-7 max-w-4xl min-w-0">
+        <div className="mt-4 max-w-4xl min-w-0">
           <p className="public-eyebrow">
             {"slug" in item
               ? broadcastLabel(item, result.checkedAt)
               : "From our church family"}
           </p>
-          <h1 className="public-display mt-4 text-[clamp(2.5rem,5vw,4.5rem)] leading-[1.1] wrap-anywhere">
+          <h1 className="public-display public-page-title mt-3 wrap-anywhere">
             {item.title}
           </h1>
           <LibraryItemText item={item} />
-          <div className="mt-6">
+          <div className="mt-4">
             <ShareButton title={item.title} path={href} />
           </div>
         </div>

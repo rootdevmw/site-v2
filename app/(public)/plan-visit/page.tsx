@@ -27,19 +27,19 @@ export default function PlanVisitPage() {
   return (
     <>
       <PageStructuredData path="/plan-visit" />
-      <section className="public-container grid items-center gap-8 public-section-tight lg:grid-cols-[1fr_1.05fr] lg:gap-10">
+      <section className="public-container grid items-center gap-6 public-page-intro lg:grid-cols-[1fr_1.05fr] lg:gap-8">
         <div>
           <p className="public-eyebrow">Your first Sunday</p>
-          <h1 className="public-display mt-5 text-[clamp(2.75rem,5vw,4.75rem)] leading-[1.1]">
+          <h1 className="public-display public-page-title mt-3">
             Come as you are.
             <br />
             You are welcome here.
           </h1>
-          <p className="mt-6 max-w-xl text-base leading-8 text-[var(--public-muted)] sm:text-lg">
+          <p className="mt-4 max-w-xl text-base leading-7 text-[var(--public-muted)]">
             A new place can feel unfamiliar. Here is what you need to find us,
             choose a service, and feel a little more at home before you arrive.
           </p>
-          <div className="mt-7 flex flex-wrap gap-3">
+          <div className="mt-5 flex flex-wrap gap-3">
             <a
               href="#service-times"
               className="public-button public-button-primary"
@@ -53,11 +53,11 @@ export default function PlanVisitPage() {
               Get directions <FiArrowUpRight aria-hidden="true" />
             </a>
           </div>
-          <p className="mt-5 text-sm leading-7 text-[var(--public-muted)]">
+          <p className="mt-3 text-sm leading-6 text-[var(--public-muted)]">
             There is no need to register. You can simply come along.
           </p>
         </div>
-        <div className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem] bg-[#e7e0d5]">
+        <div className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem] bg-[#e7e0d5] lg:h-[21rem] lg:aspect-auto">
           <Image
             src={welcomePhoto}
             alt="Members and families arriving outside the church building at Red Cross"

@@ -30,16 +30,16 @@ export default async function ContentPage({
   return (
     <>
       <PageStructuredData path="/content" />
-      <section className="public-container public-section-tight">
+      <section className="public-container public-page-intro">
         <div>
           <div className="min-w-0 max-w-3xl">
             <p className="public-eyebrow">Teaching &amp; reflection</p>
-            <h1 className="public-display mt-5 text-[clamp(2.75rem,5vw,4.75rem)] leading-[1.1]">
+            <h1 className="public-display public-page-title mt-3">
               Messages for
               <br />
               the journey.
             </h1>
-            <p className="mt-6 max-w-2xl text-base leading-8 text-[var(--public-muted)] sm:text-lg">
+            <p className="mt-4 max-w-2xl text-base leading-7 text-[var(--public-muted)]">
               Return to Scripture, explore a question, or find encouragement for
               the week. Browse teaching, articles and reflections shared by our
               church.
@@ -47,7 +47,7 @@ export default async function ContentPage({
           </div>
           <Link
             href="/live"
-            className="public-button public-button-secondary mt-5"
+            className="public-button public-button-secondary mt-4"
           >
             Join us online <FiArrowUpRight aria-hidden="true" />
           </Link>

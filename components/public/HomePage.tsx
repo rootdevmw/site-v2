@@ -67,20 +67,20 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="public-container grid items-center gap-8 public-section-tight lg:grid-cols-[1fr_1.05fr] lg:gap-10">
+      <section className="public-container grid items-center gap-6 public-page-intro-featured lg:grid-cols-[1fr_1.05fr] lg:gap-8">
         <div className="min-w-0">
           <p className="public-eyebrow">
             A New Testament church in Blantyre, Malawi
           </p>
-          <h1 className="public-display mt-5 max-w-xl text-[clamp(2.75rem,5.1vw,4.8rem)] leading-[1.08]">
+          <h1 className="public-display public-page-title mt-3 max-w-xl">
             Rooted in Christ.
             <br />
             Growing together.
           </h1>
-          <p className="mt-6 max-w-lg text-base leading-8 text-[var(--public-muted)] sm:text-lg">
+          <p className="mt-4 max-w-lg text-base leading-7 text-[var(--public-muted)]">
             {churchContent.introduction}
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-5 flex flex-wrap gap-3">
             <Link
               href="/plan-visit"
               className="public-button public-button-primary"
@@ -94,7 +94,7 @@ export function HomePage() {
               Watch online <FiArrowRight aria-hidden="true" />
             </Link>
           </div>
-          <div className="mt-9 border-t border-[var(--public-line)] pt-6">
+          <div className="mt-6 border-t border-[var(--public-line)] pt-4">
             <p className="text-sm font-semibold">Join us this Sunday</p>
             <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm text-[var(--public-muted)]">
               {sundayServices.map((service) => (
@@ -104,12 +104,12 @@ export function HomePage() {
                 </span>
               ))}
             </div>
-            <p className="mt-3 max-w-md text-xs leading-6 text-[var(--public-muted)]">
+            <p className="mt-2 max-w-md text-xs leading-5 text-[var(--public-muted)]">
               {combinedService.note}
             </p>
           </div>
         </div>
-        <div className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem] bg-[#e7e0d5] lg:aspect-auto lg:min-h-[28rem]">
+        <div className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem] bg-[#e7e0d5] lg:h-[22rem] lg:aspect-auto">
           <Image
             src={worshipPhoto}
             alt="The congregation gathered for worship at Church of Christ at Red Cross"
@@ -134,7 +134,7 @@ export function HomePage() {
         aria-label="Sunday essentials"
         className="border-y border-[var(--public-line)] bg-white"
       >
-        <div className="public-container grid gap-7 py-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+        <div className="public-container grid gap-6 py-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
           <div className="flex items-start gap-4">
             <FiClock
               aria-hidden="true"

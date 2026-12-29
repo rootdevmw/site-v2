@@ -43,14 +43,14 @@ export function GroupDirectory({
   const ministries = kind === "ministry";
   return (
     <>
-      <section className="public-container grid items-center gap-8 public-section-tight lg:grid-cols-[1fr_0.95fr] lg:gap-10">
+      <section className="public-container grid items-center gap-6 public-page-intro lg:grid-cols-[1fr_0.95fr] lg:gap-8">
         <div className="min-w-0">
           <p className="public-eyebrow">
             {ministries
               ? "Ministries · Serve with us"
               : "Homecells · Life together"}
           </p>
-          <h1 className="public-display mt-5 text-[clamp(2.75rem,5vw,4.75rem)] leading-[1.1]">
+          <h1 className="public-display public-page-title mt-3">
             {ministries ? (
               <>
                 Put your gifts
@@ -64,12 +64,12 @@ export function GroupDirectory({
               </>
             )}
           </h1>
-          <p className="mt-6 max-w-xl text-base leading-8 text-[var(--public-muted)] sm:text-lg">
+          <p className="mt-4 max-w-xl text-base leading-7 text-[var(--public-muted)]">
             {ministries
               ? "Find a place where your gifts can encourage the church and bless the community. Explore our ministries and talk to us about taking part."
               : "Homecells bring people together for prayer, encouragement and growing in faith. Find a group, explore its programs, and ask the church team about joining."}
           </p>
-          <div className="mt-7 flex flex-wrap gap-3">
+          <div className="mt-5 flex flex-wrap gap-3">
             <a
               href="#group-directory"
               className="public-button public-button-primary"
@@ -84,7 +84,7 @@ export function GroupDirectory({
         </div>
         {ministries ? (
           <figure className="min-w-0">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem] bg-[#e7e0d5]">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem] bg-[#e7e0d5] lg:h-[20rem] lg:aspect-auto">
               <Image
                 src={communityPhoto}
                 alt="Members of the Red Cross church community together"
@@ -100,15 +100,15 @@ export function GroupDirectory({
             </figcaption>
           </figure>
         ) : (
-          <div className="min-w-0 rounded-[1.5rem] border border-[var(--public-line)] bg-white p-6 sm:p-9">
+          <div className="min-w-0 rounded-[1.5rem] border border-[var(--public-line)] bg-white p-5 sm:p-6">
             <FiClock
               aria-hidden="true"
               className="size-7 text-[var(--public-accent)]"
             />
-            <h2 className="public-display mt-5 text-3xl leading-tight sm:text-4xl">
+            <h2 className="public-display mt-3 text-2xl leading-tight sm:text-3xl">
               Midweek homecell prayers.
             </h2>
-            <p className="mt-5 text-lg font-semibold">
+            <p className="mt-3 text-base font-semibold">
               {homecellGathering.day}s · {homecellGathering.time}
             </p>
             <p className="mt-3 text-sm leading-7 text-[var(--public-muted)]">

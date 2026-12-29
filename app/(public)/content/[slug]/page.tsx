@@ -103,19 +103,19 @@ export default async function ContentDetailsPage({
         parent="/content"
         entity={articleStructuredData(message)}
       />
-      <header className="public-container public-section-tight">
+      <header className="public-container public-page-intro">
         <Link href={from} className="public-text-link">
           <FiArrowLeft aria-hidden="true" /> Back to messages
         </Link>
-        <div className="mt-6 max-w-4xl">
+        <div className="mt-4 max-w-4xl">
           <p className="public-eyebrow wrap-anywhere">
             {message.type?.name || "Message"}
           </p>
-          <h1 className="public-display mt-4 text-[clamp(2.25rem,5vw,4.25rem)] leading-[1.15] wrap-anywhere">
+          <h1 className="public-display public-page-title mt-3 wrap-anywhere">
             {message.title}
           </h1>
           {(author || date) && (
-            <p className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm leading-7 text-[var(--public-muted)] wrap-anywhere">
+            <p className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm leading-6 text-[var(--public-muted)] wrap-anywhere">
               {author && (
                 <span>
                   By{" "}
@@ -135,7 +135,7 @@ export default async function ContentDetailsPage({
               )}
             </p>
           )}
-          <div className="mt-5 flex flex-wrap gap-x-7 gap-y-2">
+          <div className="mt-4 flex flex-wrap gap-x-7 gap-y-2">
             <a href="#message-body" className="public-text-link">
               Read the message <FiArrowRight aria-hidden="true" />
             </a>

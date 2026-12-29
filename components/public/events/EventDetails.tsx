@@ -126,7 +126,7 @@ export async function EventDetails({
             : {}),
         }}
       />
-      <section className="public-container public-section-tight">
+      <section className="public-container public-page-intro">
         <Link href={from} className="public-text-link">
           <FiArrowLeft aria-hidden="true" />
           Back to events
@@ -136,22 +136,22 @@ export async function EventDetails({
             <p className="public-eyebrow">
               {event.type?.name || "Church gathering"}
             </p>
-            <h1 className="public-display mt-4 text-[clamp(2.5rem,5vw,4.5rem)] leading-[1.1] wrap-anywhere">
+            <h1 className="public-display public-page-title mt-3 wrap-anywhere">
               {event.title}
             </h1>
-            <p className="mt-5 inline-block rounded-full bg-[#eee6d9] px-4 py-2 text-sm font-semibold">
+            <p className="mt-4 inline-block rounded-full bg-[#eee6d9] px-4 py-1.5 text-sm font-semibold">
               {state === "past"
                 ? "Past event"
                 : state === "ongoing"
                   ? "In progress"
                   : "Upcoming gathering"}
             </p>
-            <p className="mt-5 max-w-xl text-base leading-8 text-[var(--public-muted)]">
+            <p className="mt-4 max-w-xl text-base leading-7 text-[var(--public-muted)]">
               {state === "past"
                 ? "This gathering has ended. Explore upcoming events or ask the church team about similar opportunities to take part."
                 : "Make time to come together. Find the gathering details here and ask the church team if you have questions before attending."}
             </p>
-            <div className="mt-6 flex flex-wrap gap-3">
+            <div className="mt-4 flex flex-wrap gap-3">
               <Link
                 href={state === "past" ? "/events" : "/contact"}
                 className="public-button public-button-primary"

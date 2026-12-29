@@ -28,36 +28,36 @@ import { ProgramTypeField, ProgramTypeLoading } from "./ProgramTypeField";
 export function ProgramDirectory({ filters }: { filters: ProgramFilters }) {
   return (
     <>
-      <header className="public-container grid items-start gap-9 public-section-tight lg:grid-cols-[1.2fr_0.8fr] lg:gap-10">
+      <header className="public-container grid items-center gap-6 public-page-intro lg:grid-cols-[1.2fr_0.8fr] lg:gap-8">
         <div className="min-w-0">
           <p className="public-eyebrow">Programs · Worship together</p>
-          <h1 className="public-display mt-5 text-[clamp(2.75rem,5vw,4.75rem)] leading-[1.1]">
+          <h1 className="public-display public-page-title mt-3">
             Follow the service.
             <br />
             Share the moment.
           </h1>
-          <p className="mt-6 max-w-xl text-base leading-8 text-[var(--public-muted)] sm:text-lg">
+          <p className="mt-4 max-w-xl text-base leading-7 text-[var(--public-muted)]">
             Explore the planned order for our services and homecell gatherings.
             Find the date, venue, activities and people helping lead each
             program.
           </p>
           <a
             href="#program-directory"
-            className="public-button public-button-primary mt-7"
+            className="public-button public-button-primary mt-5"
           >
             Explore programs
             <FiArrowRight aria-hidden="true" />
           </a>
         </div>
-        <aside className="public-dark min-w-0 rounded-2xl bg-[var(--brand-dark)] p-6 text-white sm:p-8">
+        <aside className="public-dark min-w-0 rounded-2xl bg-[var(--brand-dark)] p-5 text-white sm:p-6">
           <p className="public-eyebrow">New to Red Cross?</p>
-          <h2 className="public-display mt-3 mb-5 text-3xl leading-tight">
+          <h2 className="public-display mt-2 mb-3 text-2xl leading-tight sm:text-3xl">
             Join us on Sunday.
           </h2>
           <ServiceTimes dark />
           <Link
             href="/plan-visit"
-            className="public-button public-button-light mt-6"
+            className="public-button public-button-light mt-4"
           >
             Plan your first visit
             <FiArrowRight aria-hidden="true" />

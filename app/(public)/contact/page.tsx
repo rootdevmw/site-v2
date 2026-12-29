@@ -52,20 +52,20 @@ export default function ContactPage() {
   return (
     <>
       <PageStructuredData path="/contact" />
-      <section className="public-container grid items-center gap-8 public-section-tight lg:grid-cols-[1fr_1fr] lg:gap-10">
+      <section className="public-container grid items-center gap-6 public-page-intro lg:grid-cols-[1fr_1fr] lg:gap-8">
         <div className="min-w-0">
           <p className="public-eyebrow">Contact · {church.name}</p>
-          <h1 className="public-display mt-5 text-[clamp(2.75rem,5vw,4.75rem)] leading-[1.1]">
+          <h1 className="public-display public-page-title mt-3">
             We&apos;d love to
             <br />
             hear from you.
           </h1>
-          <p className="mt-6 max-w-xl text-base leading-8 text-[var(--public-muted)] sm:text-lg">
+          <p className="mt-4 max-w-xl text-base leading-7 text-[var(--public-muted)]">
             Have a question about the Bible, baptism, a first visit or taking
             part in church life? Start a conversation with the church team. You
             are welcome to ask questions or request prayer.
           </p>
-          <div className="mt-7 flex flex-wrap gap-x-7 gap-y-2">
+          <div className="mt-5 flex flex-wrap gap-x-7 gap-y-2">
             <a href="#find-us" className="public-text-link">
               Find us &amp; Sunday times <FiArrowRight aria-hidden="true" />
             </a>
@@ -74,13 +74,13 @@ export default function ContactPage() {
             </a>
           </div>
         </div>
-        <div className="min-w-0 rounded-[1.5rem] border border-[var(--public-line)] bg-white p-5 sm:p-6">
+        <div className="min-w-0 rounded-[1.5rem] border border-[var(--public-line)] bg-white p-5">
           <h2 className="public-display text-2xl sm:text-3xl">
             Talk to the church team.
           </h2>
           <a
             href={church.whatsappUrl}
-            className="public-button public-button-primary mt-6 w-full"
+            className="public-button public-button-primary mt-4 w-full"
           >
             <FiMessageCircle aria-hidden="true" className="shrink-0" /> Message
             on WhatsApp{" "}
