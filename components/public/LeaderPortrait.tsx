@@ -19,7 +19,7 @@ export function LeaderPortrait({
       className={
         "relative flex items-center justify-center overflow-hidden bg-[var(--brand-soft)] " +
         (variant === "portrait"
-          ? "aspect-[4/5] max-h-[26rem]"
+          ? "aspect-[4/5] max-h-[26rem] w-full"
           : "aspect-[4/3] rounded-xl")
       }
     >
@@ -36,7 +36,7 @@ export function LeaderPortrait({
           className={
             "h-full w-full " +
             (variant === "portrait"
-              ? "origin-top-left scale-[1.12] object-cover object-[left_top]"
+              ? "object-cover object-top"
               : "object-contain")
           }
         />
