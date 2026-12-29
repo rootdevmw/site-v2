@@ -126,7 +126,7 @@ export async function GroupDetails({
           <FiArrowLeft aria-hidden="true" />
           Back to {kind === "ministry" ? "ministries" : "homecells"}
         </Link>
-        <div className="mt-7 grid gap-8 lg:grid-cols-[1.25fr_0.75fr] lg:items-start lg:gap-10">
+        <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(22rem,0.8fr)] lg:items-center lg:gap-10">
           <div className="min-w-0">
             <p className="public-eyebrow">
               {kind === "ministry"

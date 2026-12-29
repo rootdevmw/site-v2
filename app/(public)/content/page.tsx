@@ -31,7 +31,7 @@ export default async function ContentPage({
     <>
       <PageStructuredData path="/content" />
       <section className="public-container public-section-tight">
-        <div className="flex flex-col items-start justify-between gap-7 lg:flex-row lg:items-end lg:gap-8">
+        <div>
           <div className="min-w-0 max-w-3xl">
             <p className="public-eyebrow">Teaching &amp; reflection</p>
             <h1 className="public-display mt-5 text-[clamp(2.75rem,5vw,4.75rem)] leading-[1.1]">
@@ -45,7 +45,10 @@ export default async function ContentPage({
               church.
             </p>
           </div>
-          <Link href="/live" className="public-button public-button-secondary">
+          <Link
+            href="/live"
+            className="public-button public-button-secondary mt-5"
+          >
             Join us online <FiArrowUpRight aria-hidden="true" />
           </Link>
         </div>
