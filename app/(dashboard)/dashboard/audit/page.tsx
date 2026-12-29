@@ -1,5 +1,10 @@
-import { AuditCatalog } from "@/components/directories/AuditCatalog";
+import { AuditWorkspace } from "@/components/directories/AuditWorkspace";
 
-export default function AuditPage() {
-  return <AuditCatalog />;
+export default async function AuditPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ view?: string | string[] }>;
+}) {
+  const { view } = await searchParams;
+  return <AuditWorkspace view={view === "records" ? "records" : "activity"} />;
 }

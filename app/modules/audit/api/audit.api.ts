@@ -11,6 +11,16 @@ export async function getAuditLogs(params: { entity: string; page?: number; limi
   return { ...response.data, data: response.data.data.map(sanitizeAuditEntry) };
 }
 
+export async function getAuditActivity(params: { actorId?: string; limit: number }, signal?: AbortSignal) {
+  const response = await api.get<{ data: AuditEntry[]; meta: { page: number; limit: number; total: number } }>("/audit", {
+    params: { actorId: params.actorId || undefined, limit: params.limit },
+    signal,
+    timeout: 15000,
+    silent: true,
+  });
+  return { ...response.data, data: response.data.data.map(sanitizeAuditEntry) };
+}
+
 export async function getAuditTimeline(params: { entity: string; id: string }, signal?: AbortSignal) {
   const response = await api.get<{ data: AuditEntry[] }>("/audit/" + encodeURIComponent(getAuditEntity(params.entity).key) + "/" + encodeURIComponent(params.id), { signal, timeout: 15000, silent: true });
   return response.data.data.map(sanitizeAuditEntry);

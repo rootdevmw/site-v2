@@ -12,6 +12,7 @@ import { auditFilterError, auditHref, auditParams, readAuditFilters } from "@/li
 import { DirectoryError, DirectoryLoading, ManagementPager } from "./DirectoryList";
 import { AuditFilters } from "./AuditFilters";
 import { AuditList } from "./AuditList";
+import { AuditTabs } from "./AuditTabs";
 
 export function AuditClient() {
   const { entity } = useParams<{ entity: string }>();
@@ -38,7 +39,8 @@ export function AuditClient() {
   }, [filterKey, query.isPending, filterError, navigating]);
 
   return <section className="record-page directory-page" aria-labelledby="audit-title">
-    <header className="directory-header"><div><Link href="/dashboard/audit" className="record-back">← All history categories</Link><p className="record-eyebrow">Church records · History</p><h1 id="audit-title" className="record-title">{context.label} history</h1><p className="record-description">Trace recorded actions and open a record’s timeline to compare its snapshots.</p><p className="directory-caption">Dates and times in Malawi (CAT).</p></div></header>
+    <AuditTabs view="records" />
+    <header className="directory-header"><div><Link href="/dashboard/audit?view=records" className="record-back">← All history categories</Link><p className="record-eyebrow">Church records · History</p><h1 id="audit-title" className="record-title">{context.label} history</h1><p className="record-description">Trace recorded actions and open a record’s timeline to compare its snapshots.</p><p className="directory-caption">Dates and times in Malawi (CAT).</p></div></header>
     {!permitted ? <DirectoryError noun="history" error={{ response: { status: 403 } }} onRetry={() => {}} retrying={false} /> : <>
       <AuditFilters key={filterKey + ":" + resetVersion} filters={filters} pending={navigating} onApply={(next) => startTransition(() => router.push(auditHref(context.key, next), { scroll: false }))} onReset={() => { setResetVersion((version) => version + 1); startTransition(() => router.push("/dashboard/audit/" + encodeURIComponent(context.key), { scroll: false })); }} />
       {filtered && <p className="directory-applied">Applied filters: {filters.search && <span>Record ID contains “{filters.search}”</span>}{filters.action && <span>Action contains “{filters.action}”</span>}{filters.actorId && <span>Actor #{filters.actorId}</span>}{filters.from && <span>From {filters.from}</span>}{filters.to && <span>Through {filters.to}</span>}</p>}

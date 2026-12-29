@@ -8,6 +8,7 @@ import { getAuditEntity, getAuditRecordHref } from "@/config/audit-entities";
 import { orderAuditEntries } from "@/lib/utils/audit-records";
 import { formatChurchDate } from "@/lib/utils/church-date";
 import { AuditLog } from "@/app/(dashboard)/dashboard/audit/[entity]/[id]/AuditLog";
+import { AuditTabs } from "@/components/directories/AuditTabs";
 import { RecordField, RecordFields, RecordHeader, RecordPage, RecordSection, RecordStatus } from "./RecordLayout";
 import { RecordPager } from "./RecordPager";
 
@@ -20,6 +21,7 @@ export function AuditRecordView({ entity, id, entries, canOpenRecord }: { entity
   const visible = ordered.slice((currentPage - 1) * 10, currentPage * 10);
   const recordHref = canOpenRecord ? getAuditRecordHref(entity, id) : null;
   return <RecordPage>
+    <AuditTabs view="records" />
     <RecordHeader backHref={"/dashboard/audit/" + encodeURIComponent(context.key)} backLabel="Back to entity history" eyebrow="Record history" title={context.label + " history"}
       description={"Record " + id + " · " + ordered.length + " recorded " + (ordered.length === 1 ? "entry" : "entries")}
       identity={<div className="record-account-icon"><FiClock aria-hidden="true" /></div>}
