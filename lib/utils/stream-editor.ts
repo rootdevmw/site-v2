@@ -41,6 +41,26 @@ export const streamPlatformSchema = z.object({
     ),
 });
 export type StreamPlatformValues = z.infer<typeof streamPlatformSchema>;
+const streamDestinationSchema = z
+  .object({
+    platformId: streamRecordId.optional(),
+    name: z.string().trim().min(1).max(191).optional(),
+    watchUrl: z
+      .string()
+      .trim()
+      .refine(
+        (value) => !!streamPlatformUrl(value),
+        "Enter a full http or https watch link of at most 191 characters, without credentials.",
+      ),
+  })
+  .superRefine((value, context) => {
+    if ((value.platformId === undefined) === (value.name === undefined))
+      context.addIssue({
+        code: "custom",
+        path: ["platformId"],
+        message: "Choose a platform or enter a new destination name.",
+      });
+  });
 export const streamEditorSchema = z
   .object({
     title: z
@@ -61,7 +81,7 @@ export const streamEditorSchema = z
         (value) => !value || !!eventTimeToISO(value),
         "Enter a valid end date and time.",
       ),
-    platformIds: z.array(streamRecordId),
+    destinations: z.array(streamDestinationSchema),
   })
   .superRefine((value, context) => {
     const start = eventTimeToISO(value.startsAt),
@@ -98,10 +118,10 @@ export const streamEditorSchema = z
         message:
           "Set a future end time so the live broadcast expires automatically.",
       });
-    if (value.isLive && !value.platformIds.length)
+    if (value.isLive && !value.destinations.length)
       context.addIssue({
         code: "custom",
-        path: ["platformIds"],
+        path: ["destinations"],
         message: "Connect a platform before selecting the live broadcast.",
       });
   });
@@ -109,6 +129,16 @@ export type StreamEditorValues = z.infer<typeof streamEditorSchema>;
 export type StreamEditorPayload = Partial<
   Omit<StreamEditorValues, "startsAt" | "endsAt">
 > & { startsAt?: string | null; endsAt?: string | null };
+export function streamSlugPreview(title: string) {
+  return (
+    title
+      .normalize("NFKD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLocaleLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "") || "stream"
+  );
+}
 export function streamEditorDefaults(
   initial?: Partial<Stream>,
 ): StreamEditorValues {
@@ -117,9 +147,10 @@ export function streamEditorDefaults(
     isLive: initial?.isLive ?? false,
     startsAt: eventTimeInput(initial?.startsAt),
     endsAt: eventTimeInput(initial?.endsAt),
-    platformIds: [
-      ...new Set(initial?.platforms?.map((platform) => platform.id) ?? []),
-    ],
+    destinations: (initial?.platforms ?? []).map((platform) => ({
+      platformId: platform.id,
+      watchUrl: platform.watchUrl ?? platform.url,
+    })),
   };
 }
 export function streamEditorPayload(
@@ -140,8 +171,13 @@ export function streamEditorPayload(
     ...((!dirty || dirty.endsAt) && {
       endsAt: values.endsAt ? eventTimeToISO(values.endsAt) : null,
     }),
-    ...((!dirty || dirty.platformIds) && {
-      platformIds: [...new Set(values.platformIds)],
+    ...((!dirty || dirty.destinations) && {
+      destinations: values.destinations.map((destination) => ({
+        ...(destination.platformId
+          ? { platformId: destination.platformId }
+          : { name: destination.name }),
+        watchUrl: streamPlatformUrl(destination.watchUrl)!,
+      })),
     }),
   };
 }
@@ -206,11 +242,11 @@ export function streamEditorFailure(
   if (status === 400)
     return platform
       ? "Review the platform name and full web address. Your entries are kept."
-      : "Review the title, schedule and active platform selections. Live selection needs a start time, an available link and an end time that has not passed. Your entries are kept.";
+      : "Review the title, schedule, destination names and watch links. Live selection needs a start time, an available link and an end time that has not passed. Your entries are kept.";
   if (status === 409)
     return platform
       ? "That platform name is already in use. Refresh the platforms and choose the existing record, or use another name."
-      : "The stream address is already in use, or another change overlapped this save. Review the saved streams before retrying.";
+      : "The public address or a destination name is already in use, or another change overlapped this save. Review the saved stream before retrying.";
   return platform
     ? "The platform save could not be confirmed. Refresh the platform list before retrying; the shared change may already have saved. Your entries are kept."
     : creating

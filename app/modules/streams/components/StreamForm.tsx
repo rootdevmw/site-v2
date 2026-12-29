@@ -17,8 +17,10 @@ import {
   streamEditorSchema,
   streamPlatformPage,
   streamPlatformUrl,
+  streamSlugPreview,
   type StreamEditorValues,
 } from "@/lib/utils/stream-editor";
+import { church } from "@/config/church";
 import { programFieldErrors } from "@/lib/utils/program-editor";
 import type { Platform, Stream } from "../types/stream.types";
 import {
@@ -50,23 +52,29 @@ export function StreamForm({
     resolver: zodResolver(streamEditorSchema),
     defaultValues: streamEditorDefaults(initialData),
   });
-  const [platformIds = [], isLive = false] = useWatch({
-    control: form.control,
-    name: ["platformIds", "isLive"],
-  });
+  const destinations =
+    useWatch({ control: form.control, name: "destinations" }) ?? [];
+  const isLive = useWatch({ control: form.control, name: "isLive" }) ?? false;
+  const title = useWatch({ control: form.control, name: "title" }) ?? "";
   const { errors, dirtyFields, isDirty, isSubmitting } = form.formState;
+  const destinationErrors = errors.destinations as
+    | Array<{ watchUrl?: { message?: string } } | undefined>
+    | undefined;
   const [search, setSearch] = useState(""),
     [page, setPage] = useState(1),
-    [platformEditor, setPlatformEditor] = useState<Platform | "new" | null>(
-      null,
-    ),
-    [savedPlatforms, setSavedPlatforms] = useState<Platform[]>([]);
+    [platformEditor, setPlatformEditor] = useState<Platform | null>(null),
+    [savedPlatforms, setSavedPlatforms] = useState<Platform[]>([]),
+    [newPlatformName, setNewPlatformName] = useState(""),
+    [newPlatformUrl, setNewPlatformUrl] = useState(""),
+    [newDestinationError, setNewDestinationError] = useState("");
   const [saveError, setSaveError] = useState(""),
     [attempt, setAttempt] = useState(0),
     [discarding, setDiscarding] = useState(false),
     [platformBusy, setPlatformBusy] = useState(false),
     [deleteBusy, setDeleteBusy] = useState(false),
     [liveIntent, setLiveIntent] = useState<StreamEditorValues | null>(null);
+  const hasUnsavedChanges =
+    isDirty || !!newPlatformName.trim() || !!newPlatformUrl.trim();
   const submitting = useRef(false),
     changingPlatform = useRef(false),
     deleting = useRef(false),
@@ -84,14 +92,14 @@ export function StreamForm({
     setPlatformBusy(value);
   }, []);
   useEffect(() => {
-    if (!isDirty) return;
+    if (!hasUnsavedChanges) return;
     const handler = (event: BeforeUnloadEvent) => {
       event.preventDefault();
       event.returnValue = "";
     };
     window.addEventListener("beforeunload", handler);
     return () => window.removeEventListener("beforeunload", handler);
-  }, [isDirty]);
+  }, [hasUnsavedChanges]);
   useEffect(() => {
     if (attempt) summary.current?.focus();
   }, [attempt]);
@@ -110,10 +118,25 @@ export function StreamForm({
     search,
     page,
   );
-  const selected = platformIds.map(
-    (id) =>
-      platformMap.get(id) ?? { id, name: "Current platform #" + id, url: "" },
+  const platformIds = destinations.flatMap((destination) =>
+    destination.platformId ? [destination.platformId] : [],
   );
+  const selected = destinations.map((destination, index) => {
+    const platform = destination.platformId
+      ? platformMap.get(destination.platformId)
+      : undefined;
+    return {
+      id: destination.platformId ?? "new-" + index,
+      name:
+        platform?.name ??
+        destination.name ??
+        (destination.platformId
+          ? "Current platform #" + destination.platformId
+          : "New destination"),
+      url: destination.watchUrl,
+      watchUrl: destination.watchUrl,
+    };
+  });
   const blocked = () =>
     submitting.current ||
     changingPlatform.current ||
@@ -121,14 +144,76 @@ export function StreamForm({
     !permitted ||
     isView;
   function choose(ids: string[]) {
-    form.setValue("platformIds", [...new Set(ids)], {
+    const current = form.getValues("destinations");
+    const byId = new Map<string, (typeof current)[number]>();
+    for (const destination of current)
+      if (destination.platformId) byId.set(destination.platformId, destination);
+    const custom = current.filter((destination) => !destination.platformId);
+    const next = [...new Set(ids)].map(
+      (id) =>
+        byId.get(id) ?? {
+          platformId: id,
+          watchUrl: "",
+        },
+    );
+    form.setValue("destinations", [...next, ...custom], {
       shouldDirty: true,
       shouldValidate: true,
     });
   }
+  function addDestination() {
+    const name = newPlatformName.trim();
+    const watchUrl = streamPlatformUrl(newPlatformUrl);
+    if (!name || name.length > 191) {
+      setNewDestinationError(
+        "Enter a destination name of at most 191 characters.",
+      );
+      return false;
+    }
+    if (!watchUrl) {
+      setNewDestinationError("Enter a full http or https watch link.");
+      return false;
+    }
+    const existing = [...platformMap.values()].find(
+      (platform) =>
+        platform.name.toLocaleLowerCase() === name.toLocaleLowerCase(),
+    );
+    const current = form.getValues("destinations");
+    if (existing) {
+      const replacement = {
+        platformId: existing.id,
+        watchUrl,
+      };
+      const next = current.some((item) => item.platformId === existing.id)
+        ? current.map((item) =>
+            item.platformId === existing.id ? replacement : item,
+          )
+        : [...current, replacement];
+      form.setValue("destinations", next, {
+        shouldDirty: true,
+        shouldValidate: true,
+      });
+    } else {
+      const duplicate = current.some(
+        (item) => item.name?.toLocaleLowerCase() === name.toLocaleLowerCase(),
+      );
+      if (duplicate) {
+        setNewDestinationError("That destination is already in this stream.");
+        return false;
+      }
+      form.setValue("destinations", [...current, { name, watchUrl }], {
+        shouldDirty: true,
+        shouldValidate: true,
+      });
+    }
+    setNewDestinationError("");
+    setNewPlatformName("");
+    setNewPlatformUrl("");
+    return true;
+  }
   function cancel() {
     if (blocked() || busy) return;
-    if (isDirty) setDiscarding(true);
+    if (hasUnsavedChanges) setDiscarding(true);
     else router.push(backHref);
   }
   async function save(values: StreamEditorValues) {
@@ -143,11 +228,11 @@ export function StreamForm({
     }
     if (
       values.isLive &&
-      !values.platformIds.some((id) =>
-        streamPlatformUrl(platformMap.get(id)?.url ?? ""),
+      !values.destinations.some((destination) =>
+        streamPlatformUrl(destination.watchUrl),
       )
     ) {
-      form.setError("platformIds", {
+      form.setError("destinations", {
         message:
           "Connect a platform with an available watch link before selecting the live broadcast.",
       });
@@ -165,9 +250,9 @@ export function StreamForm({
           mode === "edit"
             ? {
                 ...dirtyFields,
-                platformIds: Array.isArray(dirtyFields.platformIds)
-                  ? dirtyFields.platformIds.some(Boolean)
-                  : !!dirtyFields.platformIds,
+                destinations: Array.isArray(dirtyFields.destinations)
+                  ? dirtyFields.destinations.some(Boolean)
+                  : !!dirtyFields.destinations,
               }
             : undefined,
         ),
@@ -185,6 +270,13 @@ export function StreamForm({
   }
   async function requestSave(values: StreamEditorValues) {
     if (blocked()) return;
+    if (newPlatformName.trim() || newPlatformUrl.trim()) {
+      if (!addDestination() || !(await form.trigger())) {
+        setAttempt((value) => value + 1);
+        return;
+      }
+      values = form.getValues();
+    }
     if (values.isLive && !initialData?.isLive) setLiveIntent(values);
     else await save(values);
   }
@@ -207,7 +299,7 @@ export function StreamForm({
         href={backHref}
         className="record-back"
         onClick={(event) => {
-          if (busy || blocked() || isDirty) {
+          if (busy || blocked() || hasUnsavedChanges) {
             event.preventDefault();
             cancel();
           }
@@ -253,6 +345,14 @@ export function StreamForm({
             not hide its public page. Fields marked * are required.
             {mode === "edit" &&
               " Renaming keeps its existing public web address."}
+          </p>
+          <p className="member-form-help mt-2">
+            Public page address: {church.siteUrl}/streams/
+            {mode === "create"
+              ? streamSlugPreview(title)
+              : (initialData?.slug ?? streamSlugPreview(title))}
+            {mode === "create" &&
+              " (a number may be added if this address is already in use)"}
           </p>
         </div>
         {(entries.length > 0 || saveError) && (
@@ -361,23 +461,23 @@ export function StreamForm({
         </RecordSection>
         <RecordSection
           title="Where to watch"
-          description="Choose shared destinations and check the public watch links."
+          description="Choose destinations and enter the watch link for this broadcast."
         >
           <div className="member-editor">
             <p className="member-form-help">
-              Platform names and watch links are shared by all streams using
-              them. Choose a separate platform record when this service needs a
-              different link.
+              Links are saved with this stream and do not change other
+              broadcasts. Existing destination links are prefilled as a starting
+              point.
             </p>
             <fieldset
-              id="stream-platformIds"
+              id="stream-destinations"
               tabIndex={-1}
               className="member-form-field"
               aria-describedby="stream-platform-help stream-platform-error"
             >
-              <legend>Connected platforms</legend>
+              <legend>Destinations</legend>
               <p id="stream-platform-help" className="member-form-help">
-                {platformIds.length} selected. Selections stay in place when
+                {destinations.length} selected. Selections stay in place when
                 searching or changing pages.
               </p>
               {query.isPending && (
@@ -442,7 +542,7 @@ export function StreamForm({
                             {platform.name}
                           </span>
                           <span className="member-form-help block wrap-anywhere">
-                            {platform.url}
+                            Default: {platform.url}
                           </span>
                         </span>
                       </label>
@@ -456,7 +556,7 @@ export function StreamForm({
                       ? "No platforms match this search."
                       : query.isError
                         ? "Platform choices are unavailable. Retry the lookup to choose another destination."
-                        : "No platforms have been added. Create a shared platform to connect a watch link."}
+                        : "No saved destinations yet. Add one below, or create a destination as part of this stream."}
                   </p>
                 )
               )}
@@ -484,9 +584,9 @@ export function StreamForm({
                   </button>
                 </div>
               )}
-              {errors.platformIds && (
+              {errors.destinations?.message && (
                 <p id="stream-platform-error" className="member-form-error">
-                  {errors.platformIds.message}
+                  {errors.destinations.message}
                 </p>
               )}
             </fieldset>
@@ -500,61 +600,192 @@ export function StreamForm({
                   platforms={selected}
                   title={initialData?.title || "Stream"}
                 />
-                {!isView && (
-                  <ul className="record-platforms">
-                    {selected.map((platform) => (
+                <ul className="record-platforms">
+                  {destinations.map((destination, index) => {
+                    const platform = selected[index];
+                    return (
                       <li key={platform.id}>
                         <p className="font-semibold wrap-anywhere">
                           {platform.name}
                         </p>
-                        <div className="member-form-actions">
+                        <div className="member-form-field mt-3">
+                          <label htmlFor={`stream-destination-${index}-url`}>
+                            Watch link for this stream *
+                          </label>
+                          <input
+                            id={`stream-destinations.${index}.watchUrl`}
+                            className="record-input"
+                            type="url"
+                            autoComplete="url"
+                            maxLength={191}
+                            {...form.register(
+                              `destinations.${index}.watchUrl` as const,
+                            )}
+                            placeholder={
+                              destination.platformId
+                                ? (platformMap.get(destination.platformId)
+                                    ?.url ??
+                                  "Paste this broadcast's watch link")
+                                : "Paste this broadcast's watch link"
+                            }
+                            disabled={disabled}
+                            aria-invalid={
+                              !!destinationErrors?.[index]?.watchUrl
+                            }
+                            aria-describedby={
+                              destinationErrors?.[index]?.watchUrl
+                                ? `stream-destination-${index}-error`
+                                : undefined
+                            }
+                          />
+                          {destinationErrors?.[index]?.watchUrl?.message && (
+                            <p
+                              id={`stream-destination-${index}-error`}
+                              className="member-form-error"
+                            >
+                              {destinationErrors?.[index]?.watchUrl?.message}
+                            </p>
+                          )}
+                          {destination.platformId &&
+                            platformMap.get(destination.platformId)?.url &&
+                            platformMap.get(destination.platformId)?.url !==
+                              destination.watchUrl && (
+                              <button
+                                type="button"
+                                className="record-button record-button-secondary mt-2"
+                                disabled={disabled}
+                                onClick={() =>
+                                  form.setValue(
+                                    `destinations.${index}.watchUrl`,
+                                    platformMap.get(destination.platformId!)!
+                                      .url,
+                                    {
+                                      shouldDirty: true,
+                                      shouldValidate: true,
+                                    },
+                                  )
+                                }
+                              >
+                                Use saved platform link
+                              </button>
+                            )}
+                          {!isView && destination.platformId && (
+                            <button
+                              type="button"
+                              className="record-button record-button-secondary mt-2"
+                              disabled={disabled}
+                              onClick={() =>
+                                setPlatformEditor(
+                                  platformMap.get(destination.platformId!) ??
+                                    null,
+                                )
+                              }
+                            >
+                              Manage saved platform link
+                              <span className="sr-only">
+                                {" "}
+                                for {platform.name}
+                              </span>
+                            </button>
+                          )}
+                        </div>
+                        {!isView && (
                           <button
                             type="button"
-                            className="record-button record-button-secondary"
-                            disabled={disabled || !platform.url}
-                            onClick={() => setPlatformEditor(platform)}
-                          >
-                            Edit shared platform
-                            <span className="sr-only"> {platform.name}</span>
-                          </button>
-                          <button
-                            type="button"
-                            className="record-button record-button-secondary"
+                            className="record-button record-button-secondary mt-3"
                             disabled={disabled}
                             onClick={() =>
-                              choose(
-                                platformIds.filter((id) => id !== platform.id),
+                              form.setValue(
+                                "destinations",
+                                destinations.filter(
+                                  (_, itemIndex) => itemIndex !== index,
+                                ),
+                                { shouldDirty: true, shouldValidate: true },
                               )
                             }
                           >
-                            Disconnect
+                            Remove destination
                             <span className="sr-only"> {platform.name}</span>
                           </button>
-                        </div>
+                        )}
                       </li>
-                    ))}
-                  </ul>
-                )}
+                    );
+                  })}
+                </ul>
               </div>
             )}
             {!isView && (
-              <div className="member-form-actions">
-                <button
-                  type="button"
-                  className="record-button record-button-secondary"
-                  disabled={disabled}
-                  onClick={() => setPlatformEditor("new")}
-                >
-                  Add a shared platform
-                </button>
-                {!!platformIds.length && (
+              <div className="member-form-field mt-5">
+                <h3 className="font-semibold">Add a destination</h3>
+                <p className="member-form-help mt-1">
+                  A new destination is created only when you save this stream.
+                </p>
+                <div className="member-form-grid mt-3">
+                  <div className="member-form-field">
+                    <label htmlFor="stream-new-platform-name">
+                      Platform name *
+                    </label>
+                    <input
+                      id="stream-new-platform-name"
+                      className="record-input"
+                      maxLength={191}
+                      value={newPlatformName}
+                      onChange={(event) => {
+                        setNewPlatformName(event.target.value);
+                        setNewDestinationError("");
+                      }}
+                      disabled={disabled}
+                      placeholder="YouTube, Facebook, or another platform"
+                    />
+                  </div>
+                  <div className="member-form-field">
+                    <label htmlFor="stream-new-platform-url">
+                      Watch link *
+                    </label>
+                    <input
+                      id="stream-new-platform-url"
+                      className="record-input"
+                      type="url"
+                      autoComplete="url"
+                      maxLength={191}
+                      value={newPlatformUrl}
+                      onChange={(event) => {
+                        setNewPlatformUrl(event.target.value);
+                        setNewDestinationError("");
+                      }}
+                      disabled={disabled}
+                      placeholder="https://..."
+                    />
+                  </div>
+                </div>
+                {newDestinationError && (
+                  <p role="alert" className="member-form-error mt-2">
+                    {newDestinationError}
+                  </p>
+                )}
+                <div className="member-form-actions mt-3">
                   <button
                     type="button"
                     className="record-button record-button-secondary"
                     disabled={disabled}
-                    onClick={() => choose([])}
+                    onClick={addDestination}
                   >
-                    Clear platform selection
+                    Add to this stream
+                  </button>
+                </div>
+                {!!destinations.length && (
+                  <button
+                    type="button"
+                    className="record-button record-button-secondary mt-3"
+                    disabled={disabled}
+                    onClick={() =>
+                      form.setValue("destinations", [], {
+                        shouldDirty: true,
+                        shouldValidate: true,
+                      })
+                    }
+                  >
+                    Clear all destinations
                   </button>
                 )}
               </div>
@@ -618,8 +849,8 @@ export function StreamForm({
       </form>
       {platformEditor && (
         <StreamPlatformEditor
-          key={platformEditor === "new" ? "new" : platformEditor.id}
-          platform={platformEditor === "new" ? undefined : platformEditor}
+          key={platformEditor.id}
+          platform={platformEditor}
           onBusyChange={updatePlatformBusy}
           onClose={() => setPlatformEditor(null)}
           onSaved={(platform) => {
@@ -627,8 +858,6 @@ export function StreamForm({
               ...previous.filter((item) => item.id !== platform.id),
               platform,
             ]);
-            if (platformEditor === "new")
-              choose([...form.getValues("platformIds"), platform.id]);
             setPlatformEditor(null);
           }}
         />

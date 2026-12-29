@@ -4,6 +4,7 @@ export type Platform = {
   id: string;
   name: string;
   url: string;
+  watchUrl?: string;
 };
 
 export type Stream = {

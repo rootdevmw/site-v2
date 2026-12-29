@@ -66,7 +66,7 @@ export function StreamPlatformEditor({
       title={platform ? "Edit shared platform" : "Add a shared platform"}
       description={
         platform
-          ? "Saving changes updates this platform on every stream that uses it, including public pages."
+          ? "Saving changes updates the saved default link for future streams and older streams without a stream-specific link. Current stream links stay as saved."
           : "Creating a platform saves a shared record immediately. It will be selected in your stream; save the stream to connect it."
       }
       closeDisabled={busy}
@@ -108,7 +108,9 @@ export function StreamPlatformEditor({
           )}
         </div>
         <div className="member-form-field">
-          <label htmlFor="stream-platform-url">Full watch address *</label>
+          <label htmlFor="stream-platform-url">
+            {platform ? "Saved default watch link *" : "Full watch address *"}
+          </label>
           <input
             id="stream-platform-url"
             className="record-input"
@@ -121,9 +123,10 @@ export function StreamPlatformEditor({
             aria-describedby="stream-platform-url-help stream-platform-url-error"
           />
           <p id="stream-platform-url-help" className="member-form-help">
-            Use the public watch link. Web addresses must fit the 191-character
-            storage limit. Stream keys and private credentials do not belong
-            here.
+            This saved link can be used as a starting point for a stream and is
+            the fallback for older streams without their own link. Web addresses
+            must fit the 191-character storage limit. Stream keys and private
+            credentials do not belong here.
           </p>
           {errors.url && (
             <p id="stream-platform-url-error" className="member-form-error">
