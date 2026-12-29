@@ -349,12 +349,22 @@ export function GroupCard({
       <p className="public-eyebrow">
         {group.kind === "ministry" ? "Ministry" : "Homecell"}
       </p>
-      <h2 className="public-display mt-4 text-2xl leading-snug wrap-anywhere sm:text-3xl">
+      <h2
+        className={`public-display mt-4 text-2xl leading-snug wrap-anywhere sm:text-3xl ${
+          group.kind === "ministry"
+            ? "min-h-[4.125rem] sm:min-h-[5.25rem]"
+            : ""
+        }`}
+      >
         <Link href={href} className="hover:text-[var(--public-accent)]">
           {group.name}
         </Link>
       </h2>
-      <p className="mt-4 text-sm leading-7 text-[var(--public-muted)] wrap-anywhere">
+      <p
+        className={`mt-4 text-sm leading-7 text-[var(--public-muted)] wrap-anywhere ${
+          group.kind === "ministry" ? "min-h-[5.25rem] line-clamp-3" : ""
+        }`}
+      >
         {group.kind === "homecell" && (
           <FiMapPin aria-hidden="true" className="mr-2 inline" />
         )}
@@ -367,21 +377,28 @@ export function GroupCard({
       {people.length > 0 && (
         <ul
           aria-label={`${group.name} leadership`}
-          className={`mt-6 grid gap-3 ${people.length > 1 ? "grid-cols-2" : "max-w-48"}`}
+          className="mt-5 grid gap-3"
         >
           {people.map((person) => (
-            <li key={person.id} className="min-w-0">
-              <LeaderPortrait
-                imageUrl={person.imageUrl}
-                initials={person.initials}
-                variant="portrait"
-              />
-              <p className="mt-3 text-xs font-bold uppercase tracking-[0.12em] text-[var(--public-accent)]">
-                {person.roles.join(" & ")}
-              </p>
-              <p className="mt-1 text-sm font-semibold leading-6 wrap-anywhere">
-                {person.name}
-              </p>
+            <li
+              key={person.id}
+              className="flex min-w-0 items-center gap-3 rounded-xl bg-[var(--brand-soft)] p-3"
+            >
+              <div className="w-[4.5rem] shrink-0 overflow-hidden rounded-lg sm:w-20">
+                <LeaderPortrait
+                  imageUrl={person.imageUrl}
+                  initials={person.initials}
+                  variant="portrait"
+                />
+              </div>
+              <div className="min-w-0">
+                <p className="text-[0.65rem] font-bold uppercase leading-5 tracking-[0.1em] text-[var(--public-accent)]">
+                  {person.roles.join(" & ")}
+                </p>
+                <p className="mt-1 text-sm font-semibold leading-5 wrap-anywhere">
+                  {person.name}
+                </p>
+              </div>
             </li>
           ))}
         </ul>
