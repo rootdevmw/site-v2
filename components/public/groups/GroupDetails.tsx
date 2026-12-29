@@ -173,6 +173,90 @@ export async function GroupDetails({
           </div>
         </div>
       </header>
+      {group.kind === "ministry" && (
+      <section className="border-y border-[var(--public-line)] bg-white">
+        <div className="public-container public-section grid gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-10">
+          <div className="min-w-0">
+            <p className="public-eyebrow">People &amp; care</p>
+            <h2 className="public-display mt-4 text-3xl leading-tight sm:text-4xl">
+              Meet the ministry leadership.
+            </h2>
+            {people.length ? (
+              <ul className="mt-6 grid gap-4">
+                {people.map((person) => (
+                  <li
+                    key={person.id}
+                    className="flex min-w-0 items-center gap-4 rounded-2xl border border-[var(--public-line)] bg-white p-4 sm:gap-5 sm:p-5"
+                  >
+                    <div className="w-20 shrink-0 sm:w-24">
+                      <LeaderPortrait
+                        imageUrl={person.imageUrl}
+                        initials={person.initials}
+                        variant="portrait"
+                      />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="public-eyebrow">
+                        {person.roles.join(" & ")}
+                      </p>
+                      <h3 className="public-display mt-2 text-xl leading-snug wrap-anywhere sm:text-2xl">
+                        {person.name}
+                      </h3>
+                      {person.bio && (
+                        <p className="mt-2 line-clamp-3 text-sm leading-6 text-[var(--public-muted)] wrap-anywhere">
+                          {person.bio}
+                        </p>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="mt-5 text-base leading-8 text-[var(--public-muted)]">
+                Leadership details have not been added here yet. Please contact
+                the church team if you would like to meet someone from this
+                ministry.
+              </p>
+            )}
+          </div>
+          <div className="min-w-0 border-t border-[var(--public-line)] pt-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
+            <p className="public-eyebrow">Ministry overview</p>
+            <h2 className="public-display mt-4 text-3xl leading-tight sm:text-4xl">
+              What this ministry is about.
+            </h2>
+            <div className="mt-5">
+              {description?.hasContent ? (
+                <>
+                  <div className="public-message-body">
+                    <div
+                      dangerouslySetInnerHTML={{ __html: description.html }}
+                    />
+                  </div>
+                  {description.scriptures.length > 0 && (
+                    <section
+                      id="message-scriptures"
+                      className="mt-8 scroll-mt-32"
+                    >
+                      <h3 className="text-base font-semibold">
+                        Scripture references
+                      </h3>
+                      <ScripturePassages references={description.scriptures} />
+                    </section>
+                  )}
+                </>
+              ) : (
+                <p className="text-base leading-8 text-[var(--public-muted)]">
+                  A fuller description has not been added here yet. The church
+                  team can help you learn more about the ministry and
+                  opportunities to take part.
+                </p>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+      )}
+      {group.kind === "homecell" && (
       <section className="border-y border-[var(--public-line)] bg-white">
         <div className="public-container public-section grid gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:gap-10">
           <div className="min-w-0">
@@ -184,7 +268,7 @@ export async function GroupDetails({
             </h2>
           </div>
           <div className="min-w-0">
-            {group.kind === "ministry" ? (
+            {kind === "ministry" ? (
               description?.hasContent ? (
                 <>
                   <div className="public-message-body">
@@ -237,6 +321,7 @@ export async function GroupDetails({
           </div>
         </div>
       </section>
+      )}
       <section className="public-container public-section">
         <div className="flex flex-wrap items-end justify-between gap-5">
           <div className="min-w-0">
@@ -257,7 +342,7 @@ export async function GroupDetails({
         </div>
         <GroupSchedule group={group} now={result.checkedAt} />
       </section>
-      <section className="border-y border-[var(--public-line)] bg-[var(--brand-soft)]">
+      {group.kind === "homecell" && <section className="border-y border-[var(--public-line)] bg-[var(--brand-soft)]">
         <div className="public-container public-section">
           <p className="public-eyebrow">People &amp; care</p>
           <h2 className="public-display mt-4 text-3xl leading-tight sm:text-4xl">
@@ -301,6 +386,7 @@ export async function GroupDetails({
           )}
         </div>
       </section>
+      }
       <section className="public-container flex flex-col items-start justify-between gap-7 public-section-tight lg:flex-row lg:items-center">
         <div className="min-w-0 max-w-xl">
           <p className="public-eyebrow">Your next step</p>
