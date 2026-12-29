@@ -280,7 +280,16 @@ export async function EventResults({ filters }: { filters: EventFilters }) {
         {filters.q ? " matching your search" : ""} · Page {filters.page} of{" "}
         {result.totalPages}
       </p>
-      <ul className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+      <ul
+        className={
+          "grid gap-6 " +
+          (result.data.length === 1
+            ? "max-w-2xl"
+            : result.data.length === 2
+              ? "mx-auto max-w-5xl sm:grid-cols-2"
+              : "md:grid-cols-2 xl:grid-cols-3")
+        }
+      >
         {result.data.map((event) => (
           <EventCard
             key={event.id}

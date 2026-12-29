@@ -36,7 +36,7 @@ export function LeaderPortrait({
           className={
             "h-full w-full " +
             (variant === "portrait"
-              ? "object-cover object-top"
+              ? "origin-top-left scale-[1.12] object-cover object-[left_top]"
               : "object-contain")
           }
         />

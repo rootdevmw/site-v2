@@ -30,7 +30,7 @@
 }
 
 .public-container {
-  width: min(100% - 2rem, 84rem);
+  width: min(100% - 2rem, 100rem);
   margin-inline: auto;
 }
 
@@ -302,7 +302,7 @@
 
 @media (min-width: 40rem) {
   .public-container {
-    width: min(100% - 3rem, 80rem);
+    width: min(100% - 3rem, 100rem);
   }
 }
 

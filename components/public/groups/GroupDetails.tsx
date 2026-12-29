@@ -276,6 +276,7 @@ export async function GroupDetails({
                     <LeaderPortrait
                       imageUrl={person.imageUrl}
                       initials={person.initials}
+                      variant="portrait"
                     />
                   </div>
                   <p className="public-eyebrow mt-5">

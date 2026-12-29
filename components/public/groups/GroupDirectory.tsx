@@ -17,6 +17,7 @@ import {
   groupPaths,
   groupHref,
   groupsHref,
+  groupPeople,
   publicGroupPage,
   upcomingGroupPrograms,
   PUBLIC_GROUP_PAGE_SIZE,
@@ -30,6 +31,7 @@ import {
 } from "@/lib/utils/public-message-body";
 import { formatChurchDate } from "@/lib/utils/church-date";
 import { Pagination } from "@/components/public/Pagination";
+import { LeaderPortrait } from "@/components/public/LeaderPortrait";
 
 export function GroupDirectory({
   kind,
@@ -337,6 +339,7 @@ export function GroupCard({
   );
   const next =
     group.kind === "homecell" ? upcomingGroupPrograms(group)[0] : null;
+  const people = group.kind === "ministry" ? groupPeople(group) : [];
   const summary =
     group.kind === "ministry"
       ? prepareMessageBody(group.purpose || group.description || "").text
@@ -361,6 +364,28 @@ export function GroupCard({
             ? "Ask the church team about the meeting place."
             : "Ask the church team about opportunities to take part."}
       </p>
+      {people.length > 0 && (
+        <ul
+          aria-label={`${group.name} leadership`}
+          className={`mt-6 grid gap-3 ${people.length > 1 ? "grid-cols-2" : "max-w-48"}`}
+        >
+          {people.map((person) => (
+            <li key={person.id} className="min-w-0">
+              <LeaderPortrait
+                imageUrl={person.imageUrl}
+                initials={person.initials}
+                variant="portrait"
+              />
+              <p className="mt-3 text-xs font-bold uppercase tracking-[0.12em] text-[var(--public-accent)]">
+                {person.roles.join(" & ")}
+              </p>
+              <p className="mt-1 text-sm font-semibold leading-6 wrap-anywhere">
+                {person.name}
+              </p>
+            </li>
+          ))}
+        </ul>
+      )}
       {next && (
         <div className="mt-5 rounded-xl bg-[var(--brand-soft)] p-4">
           <p className="text-xs font-semibold text-[var(--public-muted)]">
